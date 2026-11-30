@@ -230,6 +230,7 @@
 
 * [Overview](faq/README.md)
 * [Should I use a Quest, a Task, or a Journey?](faq/quest-task-or-journey.md)
+* [Edit an older email template](faq/legacy-email-templates.md)
 * [Push Delivery on Oppo, Vivo, OnePlus & Xiaomi Devices](faq/push-delivery-oem-devices.md)
 * [A/B Testing in Campaigns](faq/ab-testing-in-campaigns.md)
 
