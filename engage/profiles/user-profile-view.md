@@ -78,7 +78,7 @@ Steps:
 ### Managing subscriptions
 
 {% hint style="info" %}
-Bounced contacts are automatically unsubscribed at the channel level for the workspace.
+A hard bounce or a spam report automatically unsubscribes the contact at the channel level for the workspace. A temporary block does not. See [what happens when an email bounces](../../settings/subscription-groups-and-contact-fields.md#what-happens-when-an-email-bounces-is-blocked-or-is-reported-as-spam).
 {% endhint %}
 
 Subscriptions tab provides visibility and control over a user’s current subscription status across communication channels such as Email, SMS, and WhatsApp.
