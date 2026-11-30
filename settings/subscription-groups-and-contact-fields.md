@@ -29,6 +29,43 @@ For example, someone who opted out of all marketing email should be excluded fro
 Choose **Required** only for messages your team has classified as essential. Do not change a marketing campaign to Required to reach someone who opted out.
 {% endhint %}
 
+### What happens when an email bounces, is blocked or is reported as spam?
+
+Mailbox providers report three different problems. Sortment treats them differently, because only two of them mean you should stop emailing the person.
+
+| What the provider reports | What it means | What Sortment does |
+| --- | --- | --- |
+| **Hard bounce** | The address does not exist or can never receive mail. | Unsubscribes the person from all email in the workspace. |
+| **Spam report** | The person marked your email as spam. | Unsubscribes the person from all email in the workspace. |
+| **Temporary block** | The provider refused this one message for now. Common reasons are sender reputation, a full mailbox, or too much volume. The address still works. | Nothing changes for the person. They stay subscribed and can receive your next email. |
+
+A few things to know:
+
+* A temporary block still counts under **Bounced** in the campaign report, so you can see it. It does not change anyone's subscription.
+* If many sends are blocked for **Reputation**, the fix is on the sending side (volume, list quality, warm-up), not in your subscription settings.
+* Sortment can tell a block from a hard bounce when your email is sent through **Sortment email** or your own **SendGrid** connection. Other providers do not report the difference, so every bounce from them is treated as a hard bounce.
+* The unsubscribe follows your workspace's [unsubscribe identifier policy](hybrid-unsubscribe-policy.md). With a user-based policy, a hard bounce on a second address stops email to the person's other addresses too.
+* On the person's profile and preferences page, a hard bounce or spam report looks the same as an unsubscribe from all email.
+
+### Do Required groups reach addresses that bounced or reported spam?
+
+Sortment attempts them, and your email provider stops them.
+
+A hard bounce or spam report is recorded as an unsubscribe from all email. A **Required** group is not blocked by that unsubscribe, so the send is attempted. SendGrid keeps its own list of bounced and spam-reporting addresses and refuses those sends. In the campaign report they appear under **Failed** with the reason **Bounced Address** or **Spam Reporting Address**.
+
+{% hint style="info" %}
+If you use a provider that does not keep its own bounce list, clear dead addresses in your warehouse or add them to a [suppression rule](delivery-controls.md#suppression-rules). Suppression rules apply to every send, Required groups included.
+{% endhint %}
+
+### The Unsubscribe button that Gmail, Yahoo and Apple Mail show
+
+These apps show an **Unsubscribe** button next to the sender's name when an email carries a one-click unsubscribe header. It is separate from the unsubscribe link in your template's footer.
+
+* **Opt-in and Opt-out groups:** Sortment adds the header to every email. One tap on the button unsubscribes the person from all email in the workspace.
+* **Required groups:** Sortment does not add the header, so the button is not shown. A receipt or service notice should not offer a way to opt out of everything.
+
+Google and Yahoo require one-click unsubscribe for marketing email only. This is one more reason to keep marketing email on Opt-in or Opt-out groups.
+
 #### **How Subscription Groups Work in Sortment**
 
 * When sending an **email campaign**, you can assign it to a subscription group.

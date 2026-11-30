@@ -52,12 +52,13 @@ This will open the report view for the selected campaign.
 
 **3.2 Audience exclusions summary**
 
-This section outlines how many users were excluded from the campaign due to:
+Click **View reasons** next to **Send skips** to see why people in the audience were not sent the message. Every skipped person is counted in exactly one row, so the rows add up to the number of skips.
 
-* **Global unsubscribes**: Users who opted out of all communications on the channel.
-* **Subscription group unsubscribes**: Users opted out of specific categories (e.g., newsletters, promos).
-* **Null check failures**: Users dropped due to missing required profile data (send to value like email, phone respectively).
-* **Frequency capping exclusions**: Users skipped due to limits on how often they can be contacted.
+* **Unsubscribed users**: People who had a contact detail but were unsubscribed. Two lines underneath show how many were unsubscribed from everything on the channel and how many from the campaign's own subscription group. A person can be in both. This row is not shown for a **Required** group, because unsubscribes do not block it.
+* **No contact detail or required field**: People with no value in the send-to field (email or phone), or in another required field.
+* **Other rules**: Everyone else, for example people over a frequency cap, people sharing an address that was already used in this send, and people who never opted in to an Opt-in group.
+
+Someone who unsubscribed from a different subscription group is not counted here. They were not skipped.
 
 #### **3.3 Funnel chart**
 

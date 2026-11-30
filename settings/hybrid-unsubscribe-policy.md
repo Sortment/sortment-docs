@@ -125,7 +125,7 @@ flowchart TB
 ```
 
 {% hint style="info" %}
-In the campaign **Send skips** panel, the *Total / Global / Subscription group unsubscribed users* rows are computed with this same policy. A user suppressed through a shared address will appear there even though they never clicked unsubscribe themselves.
+In the campaign **Send skips** panel, the *Unsubscribed users* rows are computed with this same policy. A user suppressed through a shared address will appear there even though they never clicked unsubscribe themselves.
 {% endhint %}
 
 ## Setup requirements
