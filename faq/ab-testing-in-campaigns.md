@@ -1,60 +1,57 @@
-# A/B Testing in Campaigns
+# A/B testing in campaigns
 
-A/B testing lets you compare two or more variants of a campaign against each other to see which performs best before committing to a single version for your full audience. Use it to validate subject lines, message content, send times, or channel choice with real data instead of guesswork.
+Use a campaign experiment to compare message variants against a defined winning metric. Decide what you want to learn before setting the audience split or choosing whether to send a winning variant automatically.
 
-## What counts as a variant
+## What can I vary?
 
-A variant is any change you want to test within the same campaign. Common variant types include:
+Variants belong to the same campaign. You can use different message content or templates, such as two email subject lines or two layouts.
 
-* Subject line or message copy
-* Creative or template layout
-* Send time or send day
-* Sender name or from-address
-* Channel (e.g. email vs push for the same audience segment)
+The campaign has one channel and one schedule. Variant settings do not provide a separate channel or send time for each variant. Use separate campaigns when you need different channels or schedules; their results are not automatically one A/B experiment.
 
-{% hint style="info" %}
-Keep each test focused on one variable at a time. Testing multiple changes at once (copy *and* send time *and* creative) makes it hard to tell which change actually drove the difference in performance.
-{% endhint %}
+Keep the test focused on one change so you can interpret the result.
 
-## How the audience is split
+## How do I choose the audience split?
 
-When you set up an A/B test, your campaign audience is divided into groups, one per variant, plus an optional holdout group that receives no message. Sortment randomly and evenly distributes profiles across the groups so each variant gets a comparable, unbiased sample.
+In **Experiment**, choose a **Test strategy**:
 
-* You define the split percentages per variant (e.g. 50/50, or 33/33/33 for three variants).
-* A holdout group is useful when you want to measure a variant's true incremental lift against profiles that received nothing.
-* Once the audience is split, each profile is locked to its assigned variant for the duration of the test — a profile will never see more than one variant of the same test.
+| Strategy | When to use it |
+| --- | --- |
+| **Test with all users** | Compare variants across the test audience without reserving an optimized group for a later winning send. |
+| **Test with subset of users and optimize** | Test on part of the audience and reserve an optimized group for the winning variant. Set **Test group size** before sending. |
 
-{% hint style="warning" %}
-Changing the split percentages after a campaign has already started sending will only affect profiles who haven't yet been assigned to a group. Profiles already assigned keep their original variant.
-{% endhint %}
+You can also enable **Add control group** and set **Control group size**. The control group receives no experiment message and provides a comparison for your winning metric.
 
-## Defining a success metric
+Review the variant percentages and the displayed test, control and optimized groups together. Do not assume every group is the same size.
 
-Every A/B test needs a success metric so Sortment can determine a winner. Choose the metric that best reflects the outcome you actually care about:
+For a subset test, **Automatically send winning variant to optimized group** controls automatic rollout. Turning this on can lead to another send after the test; review it before launching.
 
-* **Open rate** — best for testing subject lines or send time
-* **Click-through rate** — best for testing creative, copy, or CTA placement
-* **Conversion rate** — best for testing anything tied to a downstream event (purchase, signup, etc.), tracked via [Conversion Tracking](../engage/campaigns/conversion-tracking.md)
+## Can I change percentages after sending starts?
 
-{% hint style="danger" %}
-If you don't have conversion events set up for the metric you want to optimize toward, the test will fall back to engagement metrics (opens/clicks), which may not reflect the business outcome you're actually trying to improve. Set up conversion tracking before launching the test if conversion rate is your goal.
-{% endhint %}
+Configure and check the split before launch. The campaign editor allows changes in **Draft**, **Ready** and **Scheduled** states; it does not provide normal experiment editing while sending or tracking results.
 
-## Reading results
+Do not plan to rebalance a running test by changing percentages. If the setup is wrong, check the campaign status and report before deciding how to recover.
 
-Once the test has collected enough data, results show per-variant performance against your chosen success metric, plus the size of each group and a statistical confidence indicator. Use these to decide whether to:
+## How do I choose the winning metric?
 
-* Declare a winner and roll out that variant to the remaining audience (if you reserved a rollout group)
-* Extend the test if results are inconclusive or the sample size is too small
-* End the test without a clear winner and revisit your hypothesis
+Select a **Winning metric** in the experiment setup. It can measure a performed event or entry into or exit from an audience. Configure the relevant event or audience and its tracking window.
 
-{% hint style="success" %}
-Wait for statistical confidence before declaring a winner. Calling a test early on a small sample size is the most common cause of false positives in A/B testing.
-{% endhint %}
+The experiment's winning metric is separate from the campaign's general conversion goal. Check both if you use both.
+
+Do not rely on an automatic fallback to opens or clicks when conversion tracking is missing. Choose and configure the metric explicitly before sending. See [Conversion tracking](../engage/campaigns/conversion-tracking.md).
+
+## How should I read the results?
+
+Review the experiment's variant results, including sent, opened, clicked and **Winning metric** values. Check the configured metric and time window before comparing results with another report.
+
+The **Lift** value compares the winning-metric percentage with the control group's percentage. It is not a statistical-confidence score. The current experiment table does not display a statistical-confidence indicator.
+
+Allow the configured tracking window to complete and consider the amount of data before choosing a winner. A higher observed value alone does not establish statistical significance.
+
+With a subset test, declaring a winner can lead to a send to the optimized group, depending on the rollout setting. Check the remaining audience and rollout choice before using **Declare winner**.
 
 ## Related pages
 
-* [Campaigns Overview](../engage/campaigns/overview.md)
-* [Building a Campaign](../engage/campaigns/building-a-campaign.md)
-* [Conversion Tracking](../engage/campaigns/conversion-tracking.md)
-* [Campaign Reports](../engage/campaigns/campaign-reports/README.md)
+- [Campaigns overview](../engage/campaigns/overview.md)
+- [Building a campaign](../engage/campaigns/building-a-campaign.md)
+- [Conversion tracking](../engage/campaigns/conversion-tracking.md)
+- [Campaign reports](../engage/campaigns/campaign-reports/README.md)
