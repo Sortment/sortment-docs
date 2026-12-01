@@ -25,6 +25,8 @@ Review the variant percentages and the displayed test, control and optimized gro
 
 For a subset test, **Automatically send winning variant to optimized group** controls automatic rollout. Turning this on can lead to another send after the test; review it before launching.
 
+<figure><img src="../.gitbook/assets/experiment-test-strategy.jpg" alt="Experiment test strategies with a 30 percent test group, a 70 percent optimized group and automatic winner sending unchecked"><figcaption><p>A subset test reserves an optimized group. Review the automatic winner-send option before launch.</p></figcaption></figure>
+
 ## Can I change percentages after sending starts?
 
 Configure and check the split before launch. The campaign editor allows changes in **Draft**, **Ready** and **Scheduled** states; it does not provide normal experiment editing while sending or tracking results.

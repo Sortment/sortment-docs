@@ -19,6 +19,8 @@ These are interaction preferences. **Auto** does not grant additional workspace 
 
 Check the selected settings in the conversation you are using instead of assuming every entry point has the same defaults.
 
+<figure><img src="../.gitbook/assets/ai-autonomy-settings.jpg" alt="Chat settings showing Standard and Deep thinking reasoning options and Auto and Ask me autonomy options, with Standard and Ask me selected"><figcaption><p>Reasoning and autonomy are separate choices in the chat composer.</p></figcaption></figure>
+
 ## Know whether the change is already saved
 
 Different workflows have different results:
