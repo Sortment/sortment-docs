@@ -4,7 +4,7 @@ hidden: true
 
 # Getting the Most Out of Sortment AI
 
-Sortment has a built-in AI agent that works across the entire product as a team member helping you to builds real things inside Sortment from plain language prompts: audiences, custom properties, templates, campaigns, journeys, and analysis. Everything it creates goes into Draft so you can review before anything goes live.
+Sortment has a built-in AI agent that works across the entire product as a team member helping you to builds real things inside Sortment from plain language prompts: audiences, custom properties, templates, campaigns, journeys, and analysis. Some workflows create drafts; others update existing saved items or carry out approved actions. Check the target item and its status after a change. See [Review AI changes and choose autonomy](../using-sortment-ai/approvals-and-autonomy.md) before relying on a draft or approval step.
 
 This guide explains how it works, how to set it up properly, and how to get the most out of it day to day.
 
@@ -171,6 +171,6 @@ The more you set up (KPI trackers, tasks, intelligence blocks) the richer and mo
 
 **Prompts that are too vague** "Create a re-engagement campaign" produces something generic. Add the audience, the channel, the goal, and the tone.
 
-**Not reviewing before publishing** The AI always creates as Draft. It is a co-pilot, not an autopilot. Review the logic, the targeting, and the content before anything goes live.
+**Assuming every response is an unsaved draft** An edit can already be saved to a template or campaign. Open the original item and review its content, targeting, status and schedule. Check any approval request before allowing publication, sending or activation.
 
 **Expecting the AI to know things not in the schema or intelligence blocks** The AI only knows what is in your workspace. If a table is not mapped or a business definition is not in an intelligence block, the AI is working without that information.
