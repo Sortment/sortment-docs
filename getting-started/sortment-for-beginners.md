@@ -1,108 +1,84 @@
----
-hidden: true
----
-
 # Sortment for beginners
 
-## How Sortment Works
+Use this checklist to prepare an existing workspace for audiences and messaging. Start with the data connection and schema, then configure the channel you intend to use. You do not need to connect every messaging channel to begin.
 
-Sortment is a warehouse-native customer engagement platform. It connects to your data warehouse, reads your customer data directly from it, and uses that data to send messages across channels like Email, WhatsApp, SMS, and Push.
+If a teammate has already set up the workspace, check the existing configuration with them before making changes.
 
-The data never moves. Sortment reads from your warehouse when it needs to evaluate an audience, personalise a message, or run a journey. Nothing is copied or stored on Sortment's side.
+## Before you start
 
-***
+Have access to the intended workspace and someone who can configure its warehouse, cloud storage and messaging provider. Your workspace role controls which settings you can view or change.
 
-### Where Your Data Lives
+Confirm the workspace name in the top navigation. Open its menu to reach **Workspace Settings**. The [navigation guide](find-your-way-around-sortment.md) lists the main product areas and settings.
 
-#### Data Warehouse
+## 1. Connect your data
 
-Your [data warehouse](../setup/data-warehouses/) is the starting point. It is where your customer records, transaction history, behavioural data, and events all live. Sortment connects to it with read access and uses it as the source of truth for everything. Sortment supports **Snowflake, Google BigQuery, Amazon Redshift, Databricks**, and **PostgreSQL**.
+In **Workspace Settings → Data Connection**, follow the guide for your [data warehouse](../setup/data-warehouses/README.md). Use the permissions and connection details required by that provider.
 
-#### Cloud Bucket Storage
+A successful connection is the first check. You still need to tell Sortment which records represent your users and how other tables relate to them.
 
-Alongside the warehouse, Sortment also connects to a [cloud bucket](../setup/cloud-bucket-storage/) (AWS S3, Google Cloud Storage, or Azure Blob Storage depending on your setup). The bucket is used to stage real-time event data before it gets loaded into the warehouse, and to store campaign-related assets.
+Configure the corresponding cloud bucket in **Blob Storage**, using the [cloud storage guide](../setup/cloud-bucket-storage/README.md). The bucket supports workflows such as campaign exports and event processing.
 
-***
+{% hint style="info" %}
+Sortment queries your warehouse, but workflows can also export or stage data in cloud storage. “Warehouse-native” does not mean that no data is ever copied or stored elsewhere.
+{% endhint %}
 
-### The Three Types of table Sortment Works With
+## 2. Define your users and schema
 
-#### Primary Table
+Follow the [schema overview](../schema/overview.md) to select your primary users table and unique user identifier.
 
-Your core customer table, with one row per user and a unique user ID. Everything in Sortment is anchored to this table. Audiences are built from it, campaigns are addressed to users in it, and all other data is connected back to it. The user ID is how Sortment identifies each individual across channels and campaigns.
+For example, an online store might use a `customers` table with a unique `customer_id`. Orders could be a related table joined through that identifier. Purchase activity could be defined as an event with a user identifier and event time.
 
-#### Related Tables
+Add [related tables](../schema/setting-up-related-table.md) and [event tables](../schema/setting-up-events-table.md) for the conditions you want to use. You do not need to define every possible event before building a property-based audience.
 
-Tables that contain more information about your customers. They might hold order history, subscription records, support tickets, ride data, or booking records. Related tables are joined to the primary table (or to each other) so that segmentation can draw on all of this data together.
+Before using the schema, check that:
 
-For example, if you want to target users who placed more than three orders in the last 30 days, that logic runs across the primary table and the orders related table.
+- Each user has the expected unique identifier.
+- Joins use the correct keys.
+- Properties and event timestamps have the expected meaning.
+- The source tables contain the data and date range you intend to query.
 
-#### Events Table
+## 3. Check a small audience
 
-Events capture what users do in your app, on your website, or through other interfaces. Each event has a user ID, an event name, and a timestamp. Examples: app opened, item purchased, booking abandoned, payment failed.
+Open **Users → Audiences** and follow [Creating Audience](../engage/audiences/creating-audience.md). Start with a simple condition whose result you can check, such as customers in one country.
 
-The events table enables audience building based on user behaviour over time. Events in the warehouse are available after the next data sync. They are not real-time. For real-time journey triggers, Sortment has a separate mechanism covered below.
+Preview the audience and compare the count and sample records with what you expect from the warehouse. Review the audience's last run and status using [Managing Audiences](../engage/audiences/managing-audiences.md).
 
-> **What is a warehouse sync?** A warehouse sync is the process your data team has set up to move data from your app or product into the warehouse on a schedule. Think of it like a regular update. Your warehouse is refreshed every few minutes, hours, or once a day depending on how your team has configured it. Sortment reads from the warehouse after each of these updates, which means anything that happened between two syncs will only be visible to Sortment once the next sync completes. If you are unsure how frequently your warehouse syncs, your data engineering team will know.
+A saved audience definition does not guarantee that every displayed count is current. Source updates, audience runs and cached results can have different timings. If a result is unexpected, check the source data, conditions and last successful run before using it.
 
-***
+## 4. Prepare the channel you will send through
 
-### How the Data Comes Together
+In **Workspace Settings**, review these settings for your chosen channel:
 
-#### Schema
+| Setting | What to check |
+| --- | --- |
+| **Sender Profiles** | The messaging provider and sender you intend to use. Follow the applicable [channel setup guide](../setup/communication-channels/README.md). |
+| **Contact Fields** | The user fields that contain the destination, such as an email address or phone number. |
+| **Subscription Groups** | The group appropriate for the message and its subscription rules. |
+| **Delivery Controls** | The quiet hours, frequency limits and other controls that should apply. |
 
-Before Sortment can use your data, it needs to understand how it is structured. This is done through [schema setup](../schema/overview.md), a one-time mapping that tells Sortment which table is the primary table, which tables are related, and how they connect to each other through joins.
+Read [Subscription Groups and Contact Fields](../settings/subscription-groups-and-contact-fields.md) and [Delivery Controls](../settings/delivery-controls.md) before preparing a send. An audience's membership count is not a promise that every member can receive a message.
 
-Once the schema is defined, Sortment generates SQL queries automatically based on the relationships you have mapped.
+## 5. Review a draft before sending
 
-***
+Create a [campaign](../engage/campaigns/building-a-campaign.md) and keep it in draft while you review its audience, sender, content, personalization and timing.
 
-### What Sortment Does With the Data
+If you choose to send a test, use only contacts you control and follow [Test Profiles](../settings/test-profiles.md).
 
-#### Audiences
+{% hint style="warning" %}
+A test send can deliver a real message through the configured provider. Receiving one test does not validate your full audience, campaign schedule, journey triggers or every recipient's personalization.
+{% endhint %}
 
-An [audience](../engage/audiences/) is a defined group of users who meet specific criteria. Those criteria can be based on anything in the primary table, any related table, or any events table. The audience is evaluated by querying the warehouse directly, so it always reflects the current state of your data.
+For a multi-step workflow, continue with [Journeys](../journeys/README.md). Set up [real-time events](../setup/real-time-events/README.md) when your workflow needs incoming events; an API-triggered journey and a scheduled audience workflow have different prerequisites.
 
-Audiences can be built using a visual filter builder, by writing SQL directly, or by describing what you want to the AI assistant in plain language.
+## Add business context for Sortment AI
 
-#### Campaigns
+Use **Workspace Settings → Intelligence** to provide [business context](../using-sortment-ai/intelligence-blocks.md), such as product terminology and campaign guidelines. For data questions, review the AI's interpretation and query against your configured schema. See [Data analysis](../using-sortment-ai/data-analysis.md).
 
-A [campaign](../engage/campaigns/) is a message, one-time or recurring, sent to an audience across a channel. The message content can be personalised using any data from the warehouse, with values calculated live at send time. Sortment routes the message through the channel provider you have configured.
+If a task requires an external app, check the relevant connection under **Connectors**. Review proposed actions before approving them, especially actions that send messages or change records.
 
-#### Journeys
+## If something is missing
 
-A [journey](../journeys/) is a multi-step automated flow that moves users through a sequence of messages and logic. Journeys can be triggered in several ways:&#x20;
-
-* When a user performs an action, on a defined schedule (for example, every hour targeting users who have not completed a booking)
-* When a user enters or exits a specific audience
-* When a user exits another journey.
-* Via [API events](../setup/real-time-events/) - This allows users to enter the journey immediately as soon as the event is received on Sortment (Realtime journeys)&#x20;
-
-#### Attributes
-
-Not every data point you need for personalisation or segmentation exists as a column in your warehouse. Custom [attributes](../engage/attributes/) let you define computed values, such as aggregations, calculations, or conditional logic, that Sortment evaluates live at query time.
-
-For example, "number of completed rides in the last 90 days" is not a column that exists in most warehouses. It is a calculation across the rides table per user. You define it once as a custom property and from that point it is available everywhere in Sortment, in audience filters, in message personalisation, analysis and in profiles.
-
-Custom attributes are never stored. The logic is saved, but the value is always calculated fresh from the warehouse when it is needed.
-
-***
-
-### Real-Time Events
-
-In addition to the events table in your warehouse, Sortment supports [real-time event](../setup/real-time-events/) ingestion through an API. Your app or server sends events directly to Sortment as they happen. These events are user for immediately triggering journeys/real-time usecases.
-
-**Why to setup API events?** - Warehouse events are available after the next warehouse sync. Real-time API events are available the moment they are received and allow entering a journey instantly and receiving a campaign immediately when a user performs an action.
-
-***
-
-### The AI Assistant
-
-Sortment has a built-in AI assistant that works across all of the above. It can build audiences, create attributes, write SQL, design templates, create campaigns, and build journeys, all from a plain language prompt.
-
-The AI works with three things:
-
-* **Schema** - so it knows what tables and columns exist
-* **Intelligence blocks** - context you give it about your business, your data definitions, and your brand
-* **Existing entities in your workspace** - so it does not duplicate work that already exists
-
-The more context you give it through intelligence blocks, the more accurately it can work.
+- **A setting is unavailable:** confirm the workspace and ask its administrator to check your role.
+- **An audience is empty or unexpected:** check the source data, schema mapping, filters and run status.
+- **A test is not received:** check the selected test contact, channel configuration and reported errors. Do not use a live campaign launch as a troubleshooting step.
+- **A recent event is absent:** check how that event enters Sortment and when its data becomes available. Do not assume every event or calculated value updates immediately.
