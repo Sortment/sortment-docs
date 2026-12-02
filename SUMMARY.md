@@ -210,6 +210,7 @@
 ***
 
 * [Settings](settings/README.md)
+  * [Workspace and organization access](settings/workspace-and-organization-access.md)
   * [Workspace Timezone](settings/workspace-timezone.md)
   * [Sync Schedules](settings/sync-schedules.md)
   * [Audit Logs](settings/audit-logs.md)
