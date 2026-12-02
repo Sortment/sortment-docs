@@ -104,6 +104,23 @@ Note: Use the “@” symbol to dynamically reference user-specific properties f
 
 ***
 
+### Check nested values when editing a Call API block
+
+A JSON request body can contain objects and arrays inside other objects. Check dynamic properties at every level when reopening a saved block, including values inside an array.
+
+1. Select the **Call API** block and review its **Request body**.
+2. Check each dynamic property and the surrounding text. Use **@** to select properties from your schema.
+3. Select **Tidy** to format the JSON, then **Save draft**.
+4. Reopen the block and check that the nested values still show the intended properties before publishing the journey.
+
+For example, a property inside `content[0].value` needs the same review as a property at the top level of the body. If reopening a block shows unexpected expression text instead of the property you selected, keep the journey in draft and contact support with a redacted example. Never include authorization headers or real recipient data.
+
+{% hint style="warning" %}
+**Test this block** can make a real request to the endpoint. Use an endpoint approved for testing and understand its effects before running a test.
+{% endhint %}
+
+***
+
 ### 5. Update trait
 
 **Purpose**: Updates a user trait (property) within the journey. Helpful for tracking status, assigning flags or storing metadata.
