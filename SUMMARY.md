@@ -49,6 +49,7 @@
   * [Campaign Reports](engage/campaigns/campaign-reports/README.md)
     * [Glossary](engage/campaigns/campaign-reports/glossary.md)
   * [Templates](engage/campaigns/templates/README.md)
+    * [Show or hide an email block](engage/campaigns/templates/email-block-visibility.md)
     * [Handlebars](engage/campaigns/templates/handlebars.md)
   * [Conversion Tracking](engage/campaigns/conversion-tracking.md)
 
@@ -247,3 +248,4 @@
 
 * [Overview](onboarding/README.md)
 * [HubSpot → Data Warehouse](<onboarding/HubSpot Data Warehouse Reference.md>)
+
