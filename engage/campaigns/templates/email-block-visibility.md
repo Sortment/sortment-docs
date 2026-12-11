@@ -18,7 +18,7 @@ These instructions apply to the current visual email editor. You need an editabl
 
 5. Build the recipient filter using the available properties, events or audience membership. Use **AND** when every condition must match, or **OR** when any condition can match.
 6. Review the filter summary and resolve any incomplete rules. If a **Name** field is shown, use a descriptive name that you can recognize in previews.
-7. **Save** the template and complete any naming or update/save-as-new dialog to keep your changes. Valid rule edits update the block while you work; **Discard** returns the design to its saved state.
+7. **Save** the template and complete any naming or update/save-as-new dialog to keep your changes. Valid rule edits update the block while you work; **Discard** returns the design to its saved state. Reselect the block to review the restored rule.
 
 For the setup reminder example, choose **Show this block** and filter for account status equal to **Trial**. Check the result with one trial profile and one paid profile.
 
@@ -48,7 +48,7 @@ Previewing the email does not send it. A **Send Test** action sends a real messa
 
 Select the block and change **Visibility** to **Everyone**, then **Save**. This removes that block's own visibility rule.
 
-If the block is inside a section or wrapper with its own condition, the surrounding condition still applies. Use the **Go to…** link in the inherited-condition note to select that surrounding block and review its rule.
+If the block is inside a column, section or wrapper with its own condition, the surrounding condition still applies. Use the **Go to…** link in the inherited-condition note to select that surrounding block and review its rule.
 
 ## Troubleshoot unexpected visibility
 
