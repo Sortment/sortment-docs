@@ -7,7 +7,7 @@ These instructions apply to the current visual email editor. You need an editabl
 ## Set a block's visibility
 
 1. Open your email for editing and select the block on the canvas.
-2. Choose **Set visibility** in the selected block's toolbar.
+2. Choose **Set visibility** in the selected block's toolbar, or open the **Conditions** tab.
 3. Under **Visibility**, select **Only when…**.
 4. Choose an **Action**:
 
@@ -22,6 +22,8 @@ These instructions apply to the current visual email editor. You need an editabl
 
 For the setup reminder example, choose **Show this block** and filter for account status equal to **Trial**. Check the result with one trial profile and one paid profile.
 
+<figure><img src="../../../.gitbook/assets/email-visibility-rule-staging.jpg" alt="Conditions tab with a named Show this block rule using the User ID property"><figcaption><p>A synthetic rule in the staging editor. The Conditions tab shows the action, recipient filter and name together.</p></figcaption></figure>
+
 Changing a block's visibility does not change the campaign's audience or its recipients' subscription preferences.
 
 ## Preview the result
@@ -31,6 +33,14 @@ Open the email preview and select a **Test user** using the available contact-fi
 When the preview offers a logic switch, select **Show rendered email** to evaluate the conditions. **Show template logic** displays the template expressions instead.
 
 Check one matching profile and one non-matching profile. Review the surrounding layout as well as the block: hiding a section can hide everything inside it. Wait for the recipient lookup to finish before interpreting the result. A loading or error state is not evidence that a recipient failed the condition.
+
+### Screenshot sequence: compare both outcomes
+
+In this staging example, the same test user is checked against two opposite rules. With **User ID is 999999999**, the condition is **false** and the heading is hidden. After changing the rule to **User ID is not 999999999** and saving, the condition is **true** and the heading appears. The body text has no condition and stays visible.
+
+<figure><img src="../../../.gitbook/assets/email-visibility-false-staging.jpg" alt="Condition evaluates to false and the conditional email heading is absent"><figcaption><p>1. Non-matching rule: the heading is hidden.</p></figcaption></figure>
+
+<figure><img src="../../../.gitbook/assets/email-visibility-true-staging.jpg" alt="Condition evaluates to true and the conditional email heading appears"><figcaption><p>2. Matching rule: the heading appears.</p></figcaption></figure>
 
 Previewing the email does not send it. A **Send Test** action sends a real message; it is a separate check. See [Testing your campaign](../building-a-campaign.md#step-5-testing-your-campaign) for the existing testing workflow.
 
@@ -53,3 +63,4 @@ If the block is inside a section or wrapper with its own condition, the surround
 **The editor shows older template-variable rules.** Read the displayed **AND** or **OR** relationship before changing them. Remove those rules only if the recipient filter should replace them; removing them changes who sees the block.
 
 The **Code** view shows the generated template tags. Use the visual filters to change the rule. For separately authored template expressions, see the [Handlebars reference](handlebars.md).
+
