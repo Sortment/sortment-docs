@@ -11,13 +11,15 @@ Use the top navigation to find your users, messages, plans and reports. Check th
 | **Engage → Campaigns** | One-time and recurring messages. |
 | **Engage → Experiments** | A/B message experiments. |
 | **Engage → Journeys** | Multi-step workflows. |
-| **Engage → Templates** | Saved message templates. |
-| **Engage → Media library** | Reusable images and other media. |
+| **Design → Templates**, or **Engage → Templates** | Saved message templates. |
+| **Design → Media library**, or **Engage → Media library** | Reusable images and other media. |
 | **Plan → Quests** | Longer-running AI work toward an objective. |
 | **Analyze → Engagement analytics** | Performance across messages. |
 | **Analyze → KPI tracker** | Business metrics you are monitoring. |
 | **Analyze → Audience membership** | Audience size and membership changes over time. |
 | **Analyze → Dashboards** | Saved dashboards and charts. |
+
+If your top navigation includes **Design**, use it for **Templates** and **Media library**. Otherwise, find those items under **Engage**.
 
 The help site's sections organize articles by topic; they do not reproduce every product menu. For example, audience articles appear under **ENGAGE** in the help site, while the product opens audiences from **Users**.
 
@@ -59,6 +61,9 @@ Some settings depend on your role. See [Invite team members](../how-to-guides/in
 
 If a guide refers to **Communications**, look for **Sender Profiles** in workspace settings. If it refers to **Sync Schedules**, look for **Syncs**.
 
+If a guide refers to **Custom Properties**, open **Custom attributes** from the sidebar. See [Attributes](../engage/attributes/README.md#open-the-manual-attribute-builder) for the current entry point.
+
 For saved email content, open **Templates**; for a sending workflow, open **Campaigns** or **Journeys**. A template is reusable content, so it does not need to be found inside an existing campaign.
 
 If you still cannot find an item, check the selected workspace and your permissions before creating a duplicate. Menu contents can also differ between environments and enabled features.
+
