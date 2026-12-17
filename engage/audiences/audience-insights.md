@@ -10,7 +10,7 @@ Use Audience Insights to check who matches an audience, explore their properties
 
 To refresh one breakdown chart, open its three-dot menu and select **Reload chart**. This reloads that chart; use the panel refresh when you want to refresh the audience count, reachability and selected insight blocks together.
 
-Reloading insights requests results for your current definition. It does not change the audience's saved run schedule or guarantee that upstream source data has just refreshed. See [Managing Audiences](managing-audiences.md) for run status and [Sync Schedule](sync-schedule.md) for scheduled audience updates.
+Reloading insights requests results for your current definition. It does not refresh your upstream warehouse data or run a destination sync. See [Managing Audiences](managing-audiences.md) for the saved audience and [Sync Schedule](sync-schedule.md) for source-data and destination-sync checks.
 
 ## Understand breakdown charts
 
@@ -73,4 +73,15 @@ Visual audiences use the current filter definition. SQL audiences use the query 
 If two audiences are meant to represent the same people but differ, check their filters, SQL conditions, user identifier mapping and source-data timing. Query rows and unique people are not interchangeable when a query returns the same identifier more than once. See [Creating Audience Using SQL Builder](creating-audience-using-sql-builder.md).
 
 After changing the definition or switching builder modes, check the selected overlap audiences and reload the insights before comparing results.
+
+
+## Why does my SQL run but Preview Data fail or show no profiles?
+
+**Run Query** checks the SQL result. **Preview Data** uses the selected user identifier to find matching profiles in your configured user data. A query can return rows without identifying any of those profiles.
+
+Check the column selected as **Primary key**. Its values and data type must match the user identifier in your user schema. For example, a text ID and an integer ID are different types. In BigQuery, a mismatch can produce an error containing `uncomparable types INT64 and STRING`.
+
+Return the identifier in the correct type, run the query again and reopen **Preview Data**. Use your warehouse's casting rules only when the values are valid for that type; do not change identifier formatting that carries meaning, such as leading zeros.
+
+If the preview opens but is empty, check that the returned identifiers exist in the configured user data. A synthetic ID that has no matching profile can produce an empty preview even when the SQL is valid. Do not interpret a successful SQL run alone as proof that the audience is ready to use.
 
