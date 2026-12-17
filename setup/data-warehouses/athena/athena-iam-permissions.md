@@ -18,25 +18,39 @@ Sortment needs access to Athena, Glue, and S3 to run queries, manage tables, and
 
 ### 1. Athena service permissions <a href="#id-1-athena-service-permissions" id="id-1-athena-service-permissions"></a>
 
-Grant these permissions on the workgroup used by Sortment:
+Athena workgroups and data catalogs are separate resources. Scope query execution to your workgroup and table metadata access to your catalog. Granting metadata actions on a workgroup ARN does not grant access to the catalog. See the [AWS Athena permissions reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html).
 
-```
-json{
-  "Effect": "Allow",
-  "Action": [
-    "athena:StartQueryExecution",
-    "athena:GetQueryExecution",
-    "athena:GetQueryResults",
-    "athena:GetTableMetadata",
-    "athena:ListTableMetadata",
-    "athena:GetWorkGroup"
-  ],
-  "Resource": "arn:aws:athena:<region>:<account>:workgroup/<workGroupName>"
+Replace the placeholders with the AWS region, account, workgroup and catalog used by your Sortment connection. For the default catalog, use `AwsDataCatalog` as the catalog name.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults",
+        "athena:GetWorkGroup"
+      ],
+      "Resource": "arn:aws:athena:<region>:<account>:workgroup/<workGroupName>"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "athena:GetTableMetadata",
+        "athena:ListTableMetadata"
+      ],
+      "Resource": "arn:aws:athena:<region>:<account>:datacatalog/<catalog-name>"
+    }
+  ]
 }
 ```
 
-* `GetTableMetadata` and `ListTableMetadata` are used to fetch catalog information (for example, `getFullCatalog()`).
-* `GetWorkGroup` validates that the configured workgroup exists before running queries.
+`GetTableMetadata` and `ListTableMetadata` read table information from the configured catalog. `GetWorkGroup` permits reading the workgroup configuration. Athena permissions do not replace the Glue and S3 permissions below.
+
+The remaining JSON examples are individual statements. Add the statements your workflow requires to the `Statement` array of your IAM policy after replacing the placeholders. Restrict writes to the databases and storage locations that Sortment manages.
 
 ***
 
@@ -44,8 +58,8 @@ json{
 
 Glue is Athena’s metadata store. For **writeable schemas** (Sortment can create/alter/drop tables):
 
-```
-json{
+```json
+{
   "Effect": "Allow",
   "Action": [
     "glue:GetDatabase",
@@ -75,8 +89,8 @@ json{
 
 For **read‑only schemas** (query‑only data):
 
-```
-json{
+```json
+{
   "Effect": "Allow",
   "Action": [
     "glue:GetDatabase",
@@ -101,8 +115,8 @@ json{
 
 Every query writes results here. Required by Athena:
 
-```
-json{
+```json
+{
   "Effect": "Allow",
   "Action": [
     "s3:PutObject",
@@ -122,8 +136,8 @@ json{
 
 Iceberg table data is stored here. If `s3DataDir` is empty, this is the same as `s3StagingDir`, and permissions must be merged.
 
-```
-json{
+```json
+{
   "Effect": "Allow",
   "Action": [
     "s3:PutObject",
@@ -148,8 +162,8 @@ json{
 
 Used by blob‑level sync operations:
 
-```
-json{
+```json
+{
   "Effect": "Allow",
   "Action": [
     "s3:PutObject",
@@ -190,9 +204,10 @@ Use this matrix to verify access for each flow:
 
 1. **If `s3DataDir` is empty**\
    The data and staging directories share the same bucket; add data permissions to the staging bucket/prefix.
-2. **IAM roles vs access keys**\
-   If using IAM roles (for example, EC2/ECS task roles), attach these policies to the role and you do not need to configure `accessKeyId` / `secretAccessKey` in Sortment.
+2. **Credentials in the Sortment connection form**\
+   The standard Athena form asks for **AWS Access Key ID** and **AWS Secret Access Key**. An IAM role in your AWS account does not by itself configure authentication for Sortment. If your deployment uses role-based authentication, confirm the supported configuration with Sortment support before omitting either field.
 3. **Glue resource scope**\
    `glue:CreateDatabase` requires both the `catalog` ARN and the specific `database` ARN to be present in `Resource`.
 4. **`s3:ListBucket` scope**\
    `s3:ListBucket` must be granted on `arn:aws:s3:::<bucket>`, not only on `bucket/*`, which is why each S3 block includes both the bucket and prefix ARNs.
+
