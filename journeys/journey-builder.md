@@ -110,3 +110,11 @@ As mentioned in "Editing Blocks," you configure the behaviour of each block thro
 ## **Saving your journey**&#x20;
 
 Sortment journey builder does **not** autosave. To preserve your progress, you need to manually click **Save Draft** in the top right corner of the screen. This saves your work in a draft state, allowing you to return and make changes before launching.
+
+## Why does publishing say the journey has no steps?
+
+If you see **This journey has no steps. Add at least one step before publishing it.**, the version being published has an empty canvas.
+
+Open the draft you intend to use, add and configure its [journey blocks](journey-components/README.md), and select **Save Draft**. Check the saved version before trying to publish it. Adding a step resolves this specific error; it does not replace the other configuration and launch checks.
+
+An older journey that is already active with no steps skips new entries. Adding steps later does not mean those skipped events will be replayed. Review the intended workflow before publishing a corrected version.
