@@ -56,7 +56,7 @@ The remaining JSON examples are individual statements. Add the statements your w
 
 ### 2. Glue catalog permissions <a href="#id-2-glue-catalog-permissions" id="id-2-glue-catalog-permissions"></a>
 
-Glue is Athena’s metadata store. For **writeable schemas** (Sortment can create/alter/drop tables):
+Glue is Athena’s metadata store. The following example covers **writable schemas**, where Sortment can create, alter or drop tables. Select the actions needed for the table types and operations you use; partition actions are not a requirement for every table.
 
 ```json
 {
@@ -85,7 +85,11 @@ Glue is Athena’s metadata store. For **writeable schemas** (Sortment can creat
 * `CreateDatabase` → `CREATE DATABASE IF NOT EXISTS <schema>` before `createTable()`.
 * `UpdateTable` → `ALTER TABLE ADD/DROP COLUMN`, table renames.
 * `DeleteTable` → `DROP TABLE` plus cleanup when S3 metadata is missing.
-* `BatchCreatePartition`, `GetPartitions`, `BatchDeletePartition` → required by Iceberg for partition management.
+* `BatchCreatePartition`, `GetPartitions` and `BatchDeletePartition` operate on partitions recorded in the Glue catalog. Grant partition actions only for workflows that use those operations.
+
+Iceberg manages partition information differently from Hive-style tables. Athena does not support explicit `ADD PARTITION`, `DROP PARTITION` or `MSCK REPAIR TABLE` operations for Iceberg. Do not treat the partition actions in this example as universally required by Iceberg. See [AWS guidance for Iceberg partition operations](https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-additional-operations.html).
+
+For a Glue table operation, scope the applicable action to the table and its database and catalog ancestors. If a workflow needs `GetPartitions`, granting it on the table alone is insufficient. See [AWS Glue resource scope](https://docs.aws.amazon.com/athena/latest/ug/fine-grained-access-to-glue-resources.html).
 
 For **read‑only schemas** (query‑only data):
 
@@ -187,12 +191,12 @@ Used by blob‑level sync operations:
 
 ### 4. Scenario summary <a href="#id-4-scenario-summary" id="id-4-scenario-summary"></a>
 
-Use this matrix to verify access for each flow:
+Use this matrix to identify which services and storage locations a flow uses. It is a summary, not a complete least-privilege policy: the applicable actions depend on the table type and operation. Use the resource scopes above and verify access for your connection.
 
 | Scenario                       | Athena    | Glue                          | `s3StagingDir`            | `s3DataDir`                                | Blob bucket                            |
 | ------------------------------ | --------- | ----------------------------- | ------------------------- | ------------------------------------------ | -------------------------------------- |
 | Read queries (`SELECT`)        | All above | `GetTable` / `GetDatabase`    | `PutObject` / `GetObject` | `GetObject`                                | —                                      |
-| Create / alter tables          | All above | All writeable actions         | `PutObject` / `GetObject` | `PutObject` / `GetObject` / `DeleteObject` | —                                      |
+| Create / alter tables          | All above | Applicable table/partition actions         | `PutObject` / `GetObject` | `PutObject` / `GetObject` / `DeleteObject` | —                                      |
 | Drop tables                    | All above | `DeleteTable`                 | `PutObject` / `GetObject` | `DeleteObject`                             | —                                      |
 | `syncBlobToWarehouse`          | All above | `CreateTable` / `DeleteTable` | `PutObject` / `GetObject` | `PutObject`                                | `GetObject`                            |
 | `syncWarehouseToBlob`          | All above | `GetTable`                    | `PutObject` / `GetObject` | `GetObject`                                | `PutObject` + multipart upload actions |
@@ -210,4 +214,5 @@ Use this matrix to verify access for each flow:
    `glue:CreateDatabase` requires both the `catalog` ARN and the specific `database` ARN to be present in `Resource`.
 4. **`s3:ListBucket` scope**\
    `s3:ListBucket` must be granted on `arn:aws:s3:::<bucket>`, not only on `bucket/*`, which is why each S3 block includes both the bucket and prefix ARNs.
+
 
