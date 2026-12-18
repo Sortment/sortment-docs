@@ -4,6 +4,7 @@
 
 * [Welcome to Sortment](README.md)
 * [Sortment for beginners](getting-started/sortment-for-beginners.md)
+* [Find your way around Sortment](getting-started/find-your-way-around-sortment.md)
 * [Getting the Most Out of Sortment AI](getting-started/getting-the-most-out-of-sortment-ai.md)
 * [Core Concepts](getting-started/core-concepts.md)
 * [Contact Us](getting-started/contact-us.md)
