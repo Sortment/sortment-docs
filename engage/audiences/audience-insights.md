@@ -4,8 +4,8 @@ Use Audience Insights to check who matches an audience, explore their properties
 
 ## Load and refresh insights
 
-1. Open the audience builder and select **Insights**.
-2. Select **Load Insights** to calculate the results for the current audience definition.
+1. Open the audience builder. For a SQL audience, select **Run Query** and check the **Primary key** before opening Insights. If you see **You haven't run this query yet**, run the query first, including after reopening a saved draft.
+2. Select **Insights**, then **Load Insights** to calculate the results for the current audience definition.
 3. After changing audience filters, select **Refresh Now** when prompted. You can also use the refresh control at the top of the panel.
 
 To refresh one breakdown chart, open its three-dot menu and select **Reload chart**. This reloads that chart; use the panel refresh when you want to refresh the audience count, reachability and selected insight blocks together.
@@ -14,7 +14,7 @@ Reloading insights requests results for your current definition. It does not ref
 
 ## Understand breakdown charts
 
-A breakdown groups audience members by a selected property. **Top N** shows its most frequent values; **Last N** shows its least frequent values. N controls how many values appear, rather than limiting the audience to N people. The input accepts values from 5 to 10.
+A breakdown groups audience members by a selected property. **Top N** shows its most frequent values; **Last N** shows its least frequent values. N controls how many values appear, rather than limiting the audience to N people. Choose a value from 5 to 10.
 
 For example, **Top 5** for country shows five country values and their user counts. Other countries can still be part of the audience. A chart is a view of the audience, not a change to its filters.
 
@@ -84,4 +84,5 @@ Check the column selected as **Primary key**. Its values and data type must matc
 Return the identifier in the correct type, run the query again and reopen **Preview Data**. Use your warehouse's casting rules only when the values are valid for that type; do not change identifier formatting that carries meaning, such as leading zeros.
 
 If the preview opens but is empty, check that the returned identifiers exist in the configured user data. A synthetic ID that has no matching profile can produce an empty preview even when the SQL is valid. Do not interpret a successful SQL run alone as proof that the audience is ready to use.
+
 
