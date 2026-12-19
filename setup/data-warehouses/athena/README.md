@@ -71,6 +71,8 @@ Any materialized tables or CTAS outputs used by Sortment should be configured to
 
 #### Permission model
 
+Use [Athena IAM permissions](athena-iam-permissions.md) to review the separate Athena, Glue and S3 resource scopes, including the distinction between table operations and partition operations. Select permissions for the workflows you use; the examples are not a universal least-privilege policy.
+
 Access key credentials provided to Sortment must have read/write access to the S3 bucket or prefixes used for query results. Folder‑level permission segregation is possible via custom IAM policies that restrict the allowed S3 paths.
 
 > ⚠️ **Important:** Athena workgroups and data catalogs are **independent resources** in AWS. Permissions granted on a workgroup do not apply to the data catalog, and vice versa. Both must be explicitly granted in separate policy statements.
@@ -202,3 +204,4 @@ If you encounter an error or question not listed below and need assistance, [rea
 #### Connection timeout
 
 When initially testing your connection, you may receive a connection timeout error. Once a connection is established, subsequent API requests should happen more quickly, so it's best to retry the tests if they first fail. You can do this by clicking Continue again.
+

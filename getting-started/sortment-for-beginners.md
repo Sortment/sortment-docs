@@ -41,7 +41,7 @@ Before using the schema, check that:
 
 Open **Users → Audiences** and follow [Creating Audience](../engage/audiences/creating-audience.md). Start with a simple condition whose result you can check, such as customers in one country.
 
-Preview the audience and compare the count and sample records with what you expect from the warehouse. Review the audience's last run and status using [Managing Audiences](../engage/audiences/managing-audiences.md).
+Preview the audience and compare the count and sample records with what you expect from the warehouse. For a SQL audience, run the query and check the selected **Primary key**. Its values and data type must match your user identifier. A successful query can still produce an empty profile preview if its identifiers do not match the configured user data. Review the audience's last run and status using [Managing Audiences](../engage/audiences/managing-audiences.md).
 
 A saved audience definition does not guarantee that every displayed count is current. Source updates, audience runs and cached results can have different timings. If a result is unexpected, check the source data, conditions and last successful run before using it.
 
@@ -82,3 +82,4 @@ If a task requires an external app, check the relevant connection under **Connec
 - **An audience is empty or unexpected:** check the source data, schema mapping, filters and run status.
 - **A test is not received:** check the selected test contact, channel configuration and reported errors. Do not use a live campaign launch as a troubleshooting step.
 - **A recent event is absent:** check how that event enters Sortment and when its data becomes available. Do not assume every event or calculated value updates immediately.
+
