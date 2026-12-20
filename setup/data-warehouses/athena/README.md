@@ -34,9 +34,9 @@ When configuring Athena as a data warehouse in Sortment, the following details a
 * **Database (Schema)**\
   The database inside the catalog where your business data lives. This is where Sortment will read your source tables.
 * **S3 Data Directory (optional)**\
-  The S3 location for storing table data when materializing models. This is optional and only needed if you're using dbt to create tables.
+  The base S3 location for tables that Sortment creates, including its connection-check table. Sortment appends the database and table names beneath this location. If you leave it empty, Sortment uses the S3 Staging Directory as the base. This setting also applies to connections without dbt.
 * **S3 Staging Directory**\
-  The S3 location where Athena stores query results. This is required for all Athena queries. e.g. `s3://your-bucket/athena-results/`
+  The S3 location Sortment supplies for Athena query results, for example `s3://your-bucket/athena-results/`. An Athena workgroup configured to override client-side settings can use a different result location. Check the workgroup and allow access to the location it actually uses. See [AWS query-result location settings](https://docs.aws.amazon.com/athena/latest/ug/query-results-specify-location.html).
 * **AWS Access Key ID & Secret Access Key**\
   Programmatic credentials for an IAM user or role. You can generate these via AWS Console → IAM → Users → Security Credentials → Access Keys.
 
@@ -172,6 +172,10 @@ Access key credentials provided to Sortment must have read/write access to the S
 
 #### Data onboarding and testing
 
+{% hint style="info" %}
+The Athena connection check runs a query and checks write access by creating and removing a verification table in the configured database and table-data location. Use a database and S3 paths intended for Sortment-managed objects, with the permissions needed for both creation and cleanup. A read-only query permission is not sufficient for this check.
+{% endhint %}
+
 To validate Athena with Sortment end‑to‑end, we recommend the following steps:
 
 1. **Prepare test data**
@@ -204,4 +208,5 @@ If you encounter an error or question not listed below and need assistance, [rea
 #### Connection timeout
 
 When initially testing your connection, you may receive a connection timeout error. Once a connection is established, subsequent API requests should happen more quickly, so it's best to retry the tests if they first fail. You can do this by clicking Continue again.
+
 
