@@ -32,6 +32,20 @@ Use an email campaign with a warehouse audience, a SendGrid integration, and a s
 
 For a stopped run, read the reason in the error. Check the audience source, experiment settings, selected integration and template. If the error mentions throttling, compare the campaign’s requested rate with the integration limit. Check the campaign report before retrying.
 
+### Why was a native SendGrid recipient held back by a frequency cap?
+
+If a recipient's status says **Frequency cap: another campaign is already sending to this recipient**, another native campaign has reserved that email address against an applicable frequency cap. Sortment records the recipient as undelivered for this attempt and omits the address from this send.
+
+The message does not confirm that the other campaign delivered an email. Check both campaign reports and the recipient's delivery status before retrying. Do not remove a frequency cap simply to clear this reason.
+
+Frequency caps and [throttling](../../../engage/campaigns/throttling.md) serve different purposes: a cap limits contact with a recipient, while throttling controls the pace of a campaign. An audience's initial count can include recipients who are held back later.
+
+### Why do communication logs and delivery results update at different times?
+
+For native runs using per-send communication logging, Sortment records the recipients in the request accepted by SendGrid. This excludes recipients held back by the frequency-cap check or refused before SendGrid accepts the request. Acceptance does not establish inbox delivery; use the provider's delivery events for that result.
+
+Communication logs depend on event processing and a warehouse sync, so they can appear later than the send result. If a record is still missing after a successful sync, ask support to investigate the campaign and run time. A missing log alone is not a reason to resend the message.
+
 ### Message Delivery Status
 
 To enable Sortment to provide and track status against your email campaigns via SendGrid, you will have to manually update the SendGrid account with the Sortment callback endpoint. To update the callback, please follow the steps below:&#x20;
@@ -64,3 +78,4 @@ Share the ID that you want to use across all your templates and share with Sortm
 {% endcode %}
 
 > For now Sortment only supports 1 unsub ID against all email templates. We will automatically attach the group ID value to your template variable.
+
