@@ -170,6 +170,11 @@
 
 ## Setup
 
+* [Get started with PostHog](setup/posthog/README.md)
+  * [Choose PostHog tables and events](setup/posthog/choose-tables.md)
+  * [Check your sync and build an audience](setup/posthog/first-audience.md)
+  * [Managed BigQuery and sync FAQ](setup/posthog/sync-faq.md)
+
 * [Data Warehouses](setup/data-warehouses/README.md)
   * [Athena](setup/data-warehouses/athena/README.md)
     * [Athena IAM permissions](setup/data-warehouses/athena/athena-iam-permissions.md)
