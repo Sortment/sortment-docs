@@ -48,7 +48,7 @@ If a recipient's status says **Frequency cap: another campaign is already sendin
 
 The message does not confirm that the other campaign delivered an email. Check both campaign reports and the recipient's delivery status before retrying. Do not remove a frequency cap simply to clear this reason.
 
-Frequency caps and [throttling](../../../engage/campaigns/throttling.md) serve different purposes: a cap limits contact with a recipient, while throttling controls the pace of a campaign. An audience's initial count can include recipients who are held back later.
+Frequency caps and [throttling](https://docs.sortment.com/engage/campaigns/throttling) serve different purposes: a cap limits contact with a recipient, while throttling controls the pace of a campaign. An audience's initial count can include recipients who are held back later.
 
 ### Why do communication logs and delivery results update at different times?
 
