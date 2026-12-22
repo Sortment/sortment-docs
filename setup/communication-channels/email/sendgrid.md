@@ -32,6 +32,16 @@ Use an email campaign with a warehouse audience, a SendGrid integration, and a s
 
 For a stopped run, read the reason in the error. Check the audience source, experiment settings, selected integration and template. If the error mentions throttling, compare the campaign’s requested rate with the integration limit. Check the campaign report before retrying.
 
+### Does Send test use SendGrid in a native workspace?
+
+When native sending is enabled for your workspace and you select a SendGrid integration, **Send test** sends the email directly through SendGrid. It uses the content currently in the editor and the selected preview user's mapped values. You do not need to create a separate notification event for this test.
+
+Before sending, select a sender profile with a **From** address and at least one test email destination. If Sortment asks for a sender profile or an email destination, correct that selection and try again. Review the preview and the recipients before selecting **Send test**: it sends a real email.
+
+Enabling native sending on an individual campaign does not, by itself, enable this workspace-level test route. Other workspace or integration configurations can use the standard test route. If you are unsure which route your workspace uses, ask support before changing your integration.
+
+A successful test checks that example message. It does not verify the campaign's entire audience, scheduling, frequency caps or eventual inbox delivery.
+
 ### Why was a native SendGrid recipient held back by a frequency cap?
 
 If a recipient's status says **Frequency cap: another campaign is already sending to this recipient**, another native campaign has reserved that email address against an applicable frequency cap. Sortment records the recipient as undelivered for this attempt and omits the address from this send.
@@ -78,4 +88,5 @@ Share the ID that you want to use across all your templates and share with Sortm
 {% endcode %}
 
 > For now Sortment only supports 1 unsub ID against all email templates. We will automatically attach the group ID value to your template variable.
+
 
