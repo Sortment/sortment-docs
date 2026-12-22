@@ -62,9 +62,11 @@ For warehouse audiences, work through these checks:
 4. **Account for overlap and exclusions.** Adding two audience totals together can count the same people twice. A suppress list, workspace suppression or holdout can reduce the combined campaign audience. Use **Overlap** to investigate shared membership.
 5. **Check recipient eligibility separately.** The campaign's subscription group, contact field and delivery controls can reduce who is sent a message. When contact-identifier deduplication is enabled, multiple profiles sharing an email address or phone number can produce fewer recipients than profiles. This is separate from the workspace's [unsubscribe identifier policy](../../settings/hybrid-unsubscribe-policy.md), which determines how preferences apply.
 
+In **Audience → Edit**, each saved audience can be selected for **Send** or **Suppress**, not both. Selecting **Suppress** for an audience already in **Send** moves it to the suppress list. Keep at least one send audience selected to calculate an estimate.
+
 Use **Save** to commit the targeting you intend. After calculating an estimate, check **Send list** and **Suppress list** on the campaign's **Setup** view. Do not use **Cancel** as an undo for an estimate or selection that has already been saved. If the Setup view shows a selection you do not want, reopen **Audience → Edit**, correct the lists and select **Save**, then reopen the campaign to confirm.
 
-<figure><img src="../../.gitbook/assets/campaign-estimate-staging.jpg" alt="Estimated reach panel showing an approximate audience count, a Refresh button and the calculation time"><figcaption><p>Example from the documentation staging workspace. The estimate and its calculation time appear after Calculate estimate or Refresh completes.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/campaign-suppression-estimate-staging.jpg" alt="Selected audiences panel showing a send list, a suppress list and a reduced estimated reach"><figcaption><p>Example from the documentation staging workspace. A send audience of approximately 150,000 and a suppress audience of approximately 39,800 produce an estimated reach of approximately 110,300 in this example. Displayed counts are rounded; this is an audience estimate, not a delivery result.</p></figcaption></figure>
 
 If the difference remains unexplained, record the workspace, audience or campaign, the two counts, their calculation times and timezone, and whether you were viewing saved settings or unsaved edits. These details help support compare the same state.
 
@@ -86,6 +88,7 @@ Check the column selected as **Primary key**. Its values and data type must matc
 Return the identifier in the correct type, run the query again and reopen **Preview Data**. Use your warehouse's casting rules only when the values are valid for that type; do not change identifier formatting that carries meaning, such as leading zeros.
 
 If the preview opens but is empty, check that the returned identifiers exist in the configured user data. A synthetic ID that has no matching profile can produce an empty preview even when the SQL is valid. Do not interpret a successful SQL run alone as proof that the audience is ready to use.
+
 
 
 
