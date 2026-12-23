@@ -20,7 +20,7 @@ The **United States** or **European Union** choice during setup fixes the manage
 
 ## What if sign-in fails or I can't see the right project?
 
-Check the PostHog account, region and project access first. A personal key works only in the region where it was created. Check [key permissions](https://posthog.com/docs/api/scopes), including Batch export write for the copy key. If sign-in expires, restart it from Sortment using the same Sortment user. If the picker can't read the project, select **Try again**. Reconnect if the error persists.
+Check the PostHog account, region and project access first. A personal key works only in the region where it was created. Check [key permissions](https://posthog.com/docs/api/scopes), including write access to **Batch export** and **Integration** for the copy key. If sign-in expires, restart it from Sortment using the same Sortment user. If the picker can't read the project, select **Try again**. Reconnect if the error persists.
 
 ## How does syncing to BigQuery work?
 
@@ -55,3 +55,4 @@ If you see **Reconnect needed**, select **Reconnect**, use the same project and 
 ## Does disconnecting delete my data?
 
 No. **Disconnect** removes the saved connection from Sortment. Previously copied tables and saved choices can remain. Check for active exports in PostHog and review any personal keys you created. If you need to stop billing or remove stored data, confirm the export status and contact support about removal separately.
+

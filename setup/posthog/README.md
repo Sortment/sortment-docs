@@ -34,7 +34,7 @@ Already have a Sortment-managed data store? Open **Settings → Data Connection 
 In PostHog account settings, open [Personal API keys](https://posthog.com/docs/api/personal-api-keys). Create a key in the same region and restrict project access to the intended project. Keep keys out of chat, email and screenshots.
 
 1. In Sortment, choose **Use an API key instead** if the key field isn't already visible.
-2. For the copy key, allow read access to project details, queries, people, event and property definitions, and cohorts. Set **Batch export** to read and write.
+2. For the copy key, allow read access to project details, queries, people, event and property definitions, and cohorts. Set **Batch export** and **Integration** to write access; write includes read. The managed copy uses these to configure its scheduled export and destination.
 3. Paste the key into **PostHog personal API key** and select **Connect PostHog**. A project token used to capture events won't work here.
 
 Review [PostHog's permission descriptions](https://posthog.com/docs/api/scopes) with your admin if you're unsure which access to grant.
@@ -52,3 +52,4 @@ Review [PostHog's permission descriptions](https://posthog.com/docs/api/scopes) 
 Select **Continue** to move on to your tools, team and key numbers. Review the plan summary, including managed data, and complete any checkout shown for your workspace. You can return to **Settings → Data Connection** to check the copy.
 
 [Check the first sync and preview your audience](first-audience.md) before using the data in a campaign.
+
