@@ -38,6 +38,8 @@ When native sending is enabled for your workspace and you select a SendGrid inte
 
 Before sending, select a sender profile with a **From** address and at least one test email destination. If Sortment asks for a sender profile or an email destination, correct that selection and try again. Review the preview and the recipients before selecting **Send test**: it sends a real email.
 
+If you see **No sender profile in this project uses the selected integration**, choose a sender profile in the current workspace that uses the selected SendGrid integration. If the matching profile is unavailable, ask your workspace administrator to check the sender configuration.
+
 Enabling native sending on an individual campaign does not, by itself, enable this workspace-level test route. Other workspace or integration configurations can use the standard test route. If you are unsure which route your workspace uses, ask support before changing your integration.
 
 A successful test checks that example message. It does not verify the campaign's entire audience, scheduling, frequency caps or eventual inbox delivery.
@@ -88,5 +90,6 @@ Share the ID that you want to use across all your templates and share with Sortm
 {% endcode %}
 
 > For now Sortment only supports 1 unsub ID against all email templates. We will automatically attach the group ID value to your template variable.
+
 
 
