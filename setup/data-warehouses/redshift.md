@@ -14,6 +14,23 @@ Sortment lets you access data stored in your Redshift warehouse and use it to cr
 Right now, **Sortment supports only direct connection over public internet**. Since data is encrypted in transit via TLS, a direct connection is suitable for most use cases.
 {% endhint %}
 
+### Allow the Sortment IP address
+
+If your cluster only accepts connections from known addresses, allow Sortment before you test the connection. Workspaces on `chat.sortment.com` connect from one fixed IP address:
+
+```
+35.227.63.253
+```
+
+In the security group attached to your cluster or serverless workgroup, add an inbound rule:
+
+* **Type:** Redshift
+* **Protocol:** TCP
+* **Port:** 5439, or your cluster's port
+* **Source:** `35.227.63.253/32`
+
+The cluster must also be publicly accessible. Without this rule, the connection test and the S3 storage check wait for about two minutes and then fail with "Sortment couldn't connect to the data warehouse".
+
 ### Redshift credential setup
 
 <figure><img src="../../.gitbook/assets/redshift.png" alt=""><figcaption><p>Redshift setup form</p></figcaption></figure>
@@ -85,6 +102,8 @@ When setting up a source for the first time, Sortment validates the following:
 * Redshift credentials
 * Permission to list schemas and tables
 * Permission to write to the schema
+
+Next, [set up an S3 bucket](../cloud-bucket-storage/amazon-s3-for-redshift.md). That step needs an IAM role attached to your Redshift cluster, as well as the database user above.
 
 All configurations must pass them for uninterrupted access to Sortment. Some sources may initially fail connection tests due to timeouts. Once a connection is established, subsequent API requests should happen more quickly, so it's best to retry tests if they first fail. You can do this by clicking Continue again.
 
