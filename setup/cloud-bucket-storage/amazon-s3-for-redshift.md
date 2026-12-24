@@ -8,15 +8,7 @@ In AWS, accessing S3 via Redshift requires IAM Role ARN to prevent exposing user
 Sortment also reads and writes the bucket directly. For that, choose either an **IAM Role** or an **Access Key** in the form.
 {% endhint %}
 
-## Before you start
-
-The storage check creates a small test table in your Redshift write schema, loads a file into it from S3, unloads it back to S3, and then drops the table. For it to pass:
-
-* Redshift accepts connections from Sortment's IP address. See [Allow the Sortment IP address](../data-warehouses/redshift.md#allow-the-sortment-ip-address).
-* The Redshift database user can create tables in the [write schema](../data-warehouses/redshift.md#redshift-query-reference-to-create-user-with-required-access).
-* The IAM role can read, write, list and delete in the bucket.
-* The IAM role is [attached to your Redshift cluster or namespace](amazon-s3-for-redshift.md#associating-role-with-your-redshift-cluster-or-serverless-namespace).
-* If you choose **IAM Role** as the authentication method, the role's [trust policy](amazon-s3-for-redshift.md#setting-the-trust-policy) also allows Sortment.
+Before you start, make sure Redshift [accepts connections from Sortment](../data-warehouses/redshift.md#allow-the-sortment-ip-address).
 
 ## Connection configuration
 
@@ -31,9 +23,7 @@ Following details are requied on Sortment for S3 connection for Redshift:
 * **Secret Access Key (Access Key only):** A secret key paired with the Access Key ID, used for signing API requests securely. Generated alongside the Access Key ID in IAM (only shown once). If lost, you must generate a new pair.
 * **IAM Role ARN (last field, always required):** The role Redshift uses to load from and unload to S3. It must be attached to your cluster. On [AWS Console](https://console.aws.amazon.com/console/home) → IAM → Roles → Find your role → Copy the Role ARN.
 
-{% hint style="info" %}
-With the **IAM Role** method, the form asks for an IAM Role ARN twice. You can enter the same role in both fields if its trust policy allows both Sortment and Redshift, or use two separate roles.
-{% endhint %}
+You can use the same role in both IAM Role ARN fields.
 
 ## AWS credentials setup
 
@@ -80,32 +70,6 @@ For Redshift to load data into an S3 bucket, it needs access to list all buckets
 }
 ```
 
-If your security team doesn't allow `s3:*`, replace the `Statement` with these permissions:
-
-```json
-[
-	{
-		"Effect": "Allow",
-		"Action": [
-			"s3:ListBucket",
-			"s3:GetBucketLocation",
-			"s3:PutLifecycleConfiguration"
-		],
-		"Resource": "arn:aws:s3:::{$bucket-name}"
-	},
-	{
-		"Effect": "Allow",
-		"Action": [
-			"s3:GetObject",
-			"s3:PutObject",
-			"s3:DeleteObject",
-			"s3:AbortMultipartUpload"
-		],
-		"Resource": "arn:aws:s3:::{$bucket-name}/*"
-	}
-]
-```
-
 #### Creating a role
 
 1.  Now, navigate to **Identity and Access Management (IAM)** > **Access Management** > **Roles** and click **Create Role**.<br>
@@ -146,9 +110,7 @@ The trust policy decides who can use the role. Open the role, go to **Trust rela
 }
 ```
 
-* **Same role in both fields:** keep both statements.
-* **Two roles:** put `AllowSortment` on the first role and `AllowRedshift` on the role attached to your cluster. Both roles need the bucket policy above.
-* **Access Key method:** you only need `AllowRedshift`.
+If you use an Access Key instead of an IAM Role, leave out the `AllowSortment` statement.
 
 #### Associating role with your Redshift cluster or serverless namespace
 
@@ -198,11 +160,8 @@ Once you have an Access Key ID and Secret Access Key, paste those values into th
 
 ## Troubleshooting
 
-| What you see | Cause | Fix |
-| --- | --- | --- |
-| `not authorized to perform: sts:AssumeRole` | The role in the first ARN field doesn't trust Sortment, or the External ID doesn't match | Update the [trust policy](amazon-s3-for-redshift.md#setting-the-trust-policy) |
-| The form loads for about two minutes, then shows `Error creating table test_table_…` and "Sortment couldn't connect to the data warehouse" | Redshift isn't reachable from Sortment. This is a network problem, not an S3 permission | [Allow the Sortment IP address](../data-warehouses/redshift.md#allow-the-sortment-ip-address) |
-| `permission denied for schema` | The database user can't create tables in the write schema | Run Step 3 of the [Redshift query reference](../data-warehouses/redshift.md#redshift-query-reference-to-create-user-with-required-access) |
-| `The requested role … is not associated to cluster`, or an error with no message after a few seconds | The role in the last ARN field isn't attached to Redshift | [Attach the role](amazon-s3-for-redshift.md#associating-role-with-your-redshift-cluster-or-serverless-namespace), wait until it shows **in-sync**, then try again |
-
-If it still fails, email [support@sortment.com](mailto:support@sortment.com) with the time of your last attempt.
+| What you see | What to do |
+| --- | --- |
+| `not authorized to perform: sts:AssumeRole` | Check the [trust policy](amazon-s3-for-redshift.md#setting-the-trust-policy) and External ID |
+| `Error creating table`, after about two minutes | [Allow the Sortment IP address](../data-warehouses/redshift.md#allow-the-sortment-ip-address) |
+| `not associated to cluster`, or an error with no message | [Attach the role to Redshift](amazon-s3-for-redshift.md#associating-role-with-your-redshift-cluster-or-serverless-namespace) |

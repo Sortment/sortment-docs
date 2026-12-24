@@ -22,14 +22,7 @@ If your cluster only accepts connections from known addresses, allow Sortment be
 35.227.63.253
 ```
 
-In the security group attached to your cluster or serverless workgroup, add an inbound rule:
-
-* **Type:** Redshift
-* **Protocol:** TCP
-* **Port:** 5439, or your cluster's port
-* **Source:** `35.227.63.253/32`
-
-The cluster must also be publicly accessible. Without this rule, the connection test and the S3 storage check wait for about two minutes and then fail with "Sortment couldn't connect to the data warehouse".
+In your cluster's security group, add an inbound rule for TCP port 5439 (or your cluster's port) with the source `35.227.63.253/32`.
 
 ### Redshift credential setup
 
