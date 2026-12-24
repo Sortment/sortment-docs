@@ -202,6 +202,7 @@
     * [Yellow.ai](setup/communication-channels/whatsapp/yellow.ai.md)
     * [Kaleyra.io](setup/communication-channels/whatsapp/kaleyra.io.md)
 * [Real-time Events](setup/real-time-events/README.md)
+  * [Install the Android, iOS or Flutter SDK](setup/real-time-events/mobile-sdks.md)
   * [Setting up Event Source](setup/real-time-events/setting-up-event-source.md)
   * [Whitelist Event Payload](setup/real-time-events/whitelist-event-payload.md)
 * [SSO login via Okta](setup/sso-login-via-okta.md)
@@ -247,3 +248,4 @@
 
 * [Overview](onboarding/README.md)
 * [HubSpot → Data Warehouse](<onboarding/HubSpot Data Warehouse Reference.md>)
+
