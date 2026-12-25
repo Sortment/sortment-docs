@@ -51,12 +51,16 @@ Open **Settings → Data Connection**. The **PostHog data** block lets you conne
 
 Once PostHog is connected, your PostHog tables are created straight away, empty. Then you choose what goes in them:
 
-* **People**: always included. They become your customer list in Sortment, one row per person, however many logins a person has.
-* **Events**: your own events and page views start ticked. PostHog's high-volume built-in events start unticked.
+* **People**: always included. They become your customer list in Sortment, one row per person, however many logins a person has. Each person property (plan, city, signup source and so on) gets its own column, up to the 300 most used, so audiences can filter on it.
+* **Events**: your own events and page views start ticked. PostHog's high-volume built-in events start unticked. The properties these events carry (up to 50) become fields you can use in audience event filters, for example "did **Signed up** in the last 30 days where **plan** is **pro**".
 * **Sessions**: optional.
 * **Contact properties**: pick which PostHog person property holds the email, the phone number and the name. You can also pick a property that marks someone as unsubscribed. Without one, everyone with an email counts as subscribed.
 
 Click **Start copying** when you're ready. Nothing is sent until you do.
+
+{% hint style="info" %}
+**Choose carefully:** what is copied is fixed once copying starts, so every table and event arrives with its full history. To choose again later, disconnect PostHog in **Settings → Data Connection** and connect it again. Rows already copied stay.
+{% endhint %}
 
 {% hint style="warning" %}
 **PostHog bills your PostHog account for the rows it sends.** The first 1 million rows each month are free. Sortment shows an estimate of the monthly rows and cost before you start.
@@ -68,9 +72,8 @@ Click **Start copying** when you're ready. Nothing is sent until you do.
 
 * **First copy:** every person, then events and sessions for the last 30 days, then the rest of the last 12 months in the background. The tables can be used as soon as the first part is in.
 * **After that:** PostHog sends new data every hour. Sortment checks every send, shows row counts and the last refresh for each table, and tells you if a send fails.
-* **Changing what you picked:** ticking a table starts its copy. Unticking one stops its send; rows already copied stay. A newly ticked event is copied from that point on; its older history is not sent.
 * **In PostHog** you'll see what Sortment set up: one Google Cloud integration and one hourly BigQuery export per table, named **Sortment: people for …**, **Sortment: events for …** and **Sortment: sessions for …**. Leave them in place. If one is deleted, Sortment sets it up again.
-* **Disconnecting** removes those exports and the integration from PostHog. The tables and the data already copied stay in Sortment.
+* **Disconnecting** removes those exports and the integration from PostHog. The tables and the data already copied stay in Sortment, and you choose what to copy again when you next connect.
 
 Your data is copied into a dataset that only PostHog's exports can write to, separate from the rest of your Sortment data.
 
@@ -85,7 +88,3 @@ Your data is copied into a dataset that only PostHog's exports can write to, sep
 | "PostHog stopped sending because your PostHog organization reached its billing limit" | Raise the data export limit in PostHog's billing settings. The copy carries on by itself. |
 | "PostHog copy is behind" | One hourly send failed. PostHog tries again on its next run; the reason is shown next to the table. |
 | PostHog is not offered, or says the workspace uses its own warehouse | PostHog data is copied only into the data store Sortment runs for you. A workspace connected to its own warehouse can't use it. |
-
-{% hint style="info" %}
-Copying PostHog cohorts is not available yet.
-{% endhint %}
