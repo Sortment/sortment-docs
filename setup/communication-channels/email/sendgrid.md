@@ -8,7 +8,7 @@ Sortment lets you send emails via your existing SendGrid account.&#x20;
 It is required to set up / have a SendGrid account before configuring the same on Sortment.&#x20;
 {% endhint %}
 
-### SendGrid Set-up&#x20;
+### SendGrid Set-up on app.sortment.com&#x20;
 
 1. Navigate to Channels
 2. Under "Email" section, click on the "SendGrid" button.
@@ -19,9 +19,21 @@ It is required to set up / have a SendGrid account before configuring the same o
    4. **From Name:** Enter the name associated with the Sender that was entered in the "From Email" field.
    5. **Unsubscribe Group ID**: Enter the group ID associated with your SendGrid account
 
+### How does email sending work on chat.sortment.com?
+
+On **chat.sortment.com**, email campaigns, journey email steps and email tests send directly through SendGrid. Select **Sortment Default** or a SendGrid sender profile in the current workspace. A separate native-sending opt-in is not required.
+
+For bulk campaigns, use a warehouse audience, a supported subject and body, and a SendGrid sender for every variant. CSV audiences and A/B email campaigns are not supported by this route. Publishing checks the setup; delivery checks it again when the campaign runs. If it cannot send through SendGrid, the run stops with a reason instead of switching to another delivery route. Sending the winning variant of an older A/B email campaign is also unavailable.
+
+Read the error before retrying. Check the audience source, experiment settings, sender, template and any throttling limit. A published campaign is not proof that domain authentication or delivery tracking is ready. Sortment sets up SendGrid delivery tracking automatically, and a live send stops if that setup fails. Journey email publishing also requires its delivery-tracking setup to succeed.
+
+If the error says **This email integration belongs to another workspace**, select a sender configured in the current workspace. If Sortment cannot confirm that an older SendGrid account belongs to the workspace, ask an administrator to add it again in **Settings → Sender Profiles**.
+
+**Send test** sends a real email through SendGrid. Review the selected sender, preview content and test recipients first. A successful test does not verify the whole audience, campaign schedule, frequency caps or eventual inbox delivery.
+
 ### What does publishing check for a native SendGrid campaign?
 
-If native sending is enabled for your workspace or campaign, publish the email campaign in Sortment with your SendGrid integration selected. Publishing prepares the campaign without requiring you to create a separate notification event. Sortment checks native delivery eligibility when the campaign runs.
+On **app.sortment.com**, if native sending is enabled for your workspace or campaign, publish the email campaign in Sortment with your SendGrid integration selected. Publishing prepares the campaign without requiring you to create a separate notification event. Sortment checks native delivery eligibility when the campaign runs.
 
 Use an email campaign with a warehouse audience, a SendGrid integration, and a subject and body that the native sender can render. If you configure throttling, keep the campaign rate within the rate limit saved on the integration.
 
@@ -60,7 +72,7 @@ Communication logs depend on event processing and a warehouse sync, so they can 
 
 ### Message Delivery Status
 
-To enable Sortment to provide and track status against your email campaigns via SendGrid, you will have to manually update the SendGrid account with the Sortment callback endpoint. To update the callback, please follow the steps below:&#x20;
+For the standard delivery setup on **app.sortment.com**, to enable Sortment to provide and track status against your email campaigns via SendGrid, you will have to manually update the SendGrid account with the Sortment callback endpoint. To update the callback, please follow the steps below:&#x20;
 
 1. Log in to your SendGrid account.
 2. From the left navigation panel, find **Settings** and navigate to **Mail Settings**.
@@ -90,6 +102,7 @@ Share the ID that you want to use across all your templates and share with Sortm
 {% endcode %}
 
 > For now Sortment only supports 1 unsub ID against all email templates. We will automatically attach the group ID value to your template variable.
+
 
 
 
