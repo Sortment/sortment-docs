@@ -10,13 +10,21 @@ Use a **publishable key** beginning with `srt_pk_`. Never put a secret key or a 
 
 Copy the API host from your workspace's SDK setup. Set the SDK's `apiHost` option to that value; a key from one environment should not be paired with another environment's host.
 
+## Check the API host when upgrading
+
+The versions listed below default to `https://chat.sortment.com`. Set `apiHost` explicitly when your workspace's SDK setup provides a different host. An explicit value overrides the default: upgrading the package does not change an old `apiHost` value in your app's code.
+
+{% hint style="warning" %}
+If your app relied on the previous `https://app.sortment.com` default, these releases change its destination. The SDK starts a new anonymous identity for the new destination, and unsent events queued for the old destination are not carried over. Saved consent is retained. Check identity handling and a first event in your development app before rolling the update out to users.
+{% endhint %}
+
 ## Choose a package
 
 | App | Package | Version used in this guide |
 | --- | --- | --- |
-| Native Android | [`com.sortment:sortment-android`](https://central.sonatype.com/artifact/com.sortment/sortment-android/0.2.0) on Maven Central | `0.2.0` |
-| Native iOS | [`Sortment/sortment-ios`](https://github.com/Sortment/sortment-ios/tree/0.2.0) with Swift Package Manager | `0.2.0` |
-| Flutter for Android or iOS | [`sortment`](https://pub.dev/packages/sortment/versions/0.3.0) on pub.dev | `0.3.0` |
+| Native Android | [`com.sortment:sortment-android`](https://central.sonatype.com/artifact/com.sortment/sortment-android/0.2.1) on Maven Central | `0.2.1` |
+| Native iOS | [`Sortment/sortment-ios`](https://github.com/Sortment/sortment-ios/tree/0.2.1) with Swift Package Manager | `0.2.1` |
+| Flutter for Android or iOS | [`sortment`](https://pub.dev/packages/sortment/versions/0.3.1) on pub.dev | `0.3.1` |
 
 ### Android
 
@@ -24,7 +32,7 @@ Make Maven Central available in your project's dependency repositories, then add
 
 ```kotlin
 dependencies {
-    implementation("com.sortment:sortment-android:0.2.0")
+    implementation("com.sortment:sortment-android:0.2.1")
 }
 ```
 
@@ -48,7 +56,7 @@ In Xcode, choose **File → Add Package Dependencies…** and enter:
 https://github.com/Sortment/sortment-ios
 ```
 
-Choose **Up to Next Major Version** starting at `0.2.0` and add the **Sortment** product to your app target. Follow the [iOS SDK guide](https://github.com/Sortment/sortment-ios/blob/0.2.0/README.md) to call `Sortment.start` with your publishable key and `apiHost`. The SDK supports iOS 13 and later.
+Choose **Up to Next Major Version** starting at `0.2.1` and add the **Sortment** product to your app target. Follow the [iOS SDK guide](https://github.com/Sortment/sortment-ios/blob/0.2.1/README.md) to call `Sortment.start` with your publishable key and `apiHost`. The SDK supports iOS 13 and later.
 
 ### Flutter
 
@@ -58,7 +66,7 @@ Add the package to your Flutter app:
 flutter pub add sortment
 ```
 
-Follow the [Flutter SDK guide](https://pub.dev/packages/sortment/versions/0.3.0) to initialize Flutter's bindings, call `Sortment.start` with your publishable key and `apiHost`, and then run your app.
+Follow the [Flutter SDK guide](https://pub.dev/packages/sortment/versions/0.3.1) to initialize Flutter's bindings, call `Sortment.start` with your publishable key and `apiHost`, and then run your app.
 
 ## Check events and push separately
 
@@ -74,3 +82,4 @@ Push needs additional setup: the matching FCM or APNs configuration, notificatio
 | iOS cannot find the package product | The package URL is correct and **Sortment** is added to the app target. |
 | Events do not appear in the intended workspace | The publishable key and `apiHost` belong to that workspace, initialization ran, and any pending consent has been resolved. |
 | Events work but push does not | Check push credentials, permission, token registration and the platform-specific notification handlers separately. |
+
