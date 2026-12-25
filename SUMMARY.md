@@ -178,6 +178,7 @@
   * [Redshift](setup/data-warehouses/redshift.md)
   * [Databricks](setup/data-warehouses/databricks.md)
   * [PostgreSQL](setup/data-warehouses/postgresql.md)
+* [PostHog](setup/posthog.md)
 * [Cloud Bucket Storage](setup/cloud-bucket-storage/README.md)
   * [Amazon S3 for Athena](setup/cloud-bucket-storage/amazon-s3-for-athena.md)
   * [Amazon S3 for Snowflake](setup/cloud-bucket-storage/amazon-s3-for-snowflake.md)
