@@ -1,5 +1,9 @@
 # Data Warehouses
 
+{% hint style="info" %}
+Starting from PostHog? [Let Sortment set up BigQuery](../posthog/) and skip the credentials below. Follow these steps if your team runs its own warehouse.
+{% endhint %}
+
 A data source is the central warehouse where your organization's data lives. To add a new data source to your Sortment workspace, follow these steps:
 
 1.  Select the source you want to add to Sortment.<br>

@@ -1,5 +1,9 @@
 # BigQuery
 
+{% hint style="info" %}
+This guide covers a BigQuery project you manage. For [PostHog with managed data](../posthog/), Sortment creates the dataset and service account for you. You can skip the Google Cloud steps below.
+{% endhint %}
+
 ## Overview
 
 Sortment lets you access data stored in your BigQuery warehouse and use it to create user schema and audiences.

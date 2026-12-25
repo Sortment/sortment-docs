@@ -1,5 +1,9 @@
 # Warehouse Data Practices
 
+{% hint style="info" %}
+The warehouse access and administration details below describe a warehouse your team runs. With [managed PostHog data](../setup/posthog/sync-faq.md), selected data is copied to a BigQuery dataset that Sortment runs for your workspace.
+{% endhint %}
+
 Sortment is designed to seamlessly connect with data warehouses and external communication channels to help businesses segment audiences, and send targeted campaigns or journeys to their customers. Here's a detail overview on how data is accessed and managed from data security perspective.
 
 ### Data Management

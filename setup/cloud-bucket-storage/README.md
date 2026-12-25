@@ -1,5 +1,9 @@
 # Cloud Bucket Storage
 
+{% hint style="info" %}
+Using [PostHog with managed data](../posthog/)? Sortment provisions file storage for your workspace. The instructions below are for teams connecting their own storage.
+{% endhint %}
+
 Sortment uses cloud bucket storage to store campaign related data to route to the marketing platform and manage campaign events. Your team has control over this bucket data management and policies to manage and purge the data. There are four types of data interactions happening via the bucket storage in Sortment:
 
 1. Send campaigns data from warehouse to cloud bucket to send campaign to respective communications app.

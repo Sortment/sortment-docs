@@ -6,9 +6,10 @@ hidden: true
 
 ## How Sortment Works
 
-Sortment is a warehouse-native customer engagement platform. It connects to your data warehouse, reads your customer data directly from it, and uses that data to send messages across channels like Email, WhatsApp, SMS, and Push.
+Sortment uses customer data to build audiences and personalize messages across email, WhatsApp, SMS and push. You can start in either of two ways.
 
-The data never moves. Sortment reads from your warehouse when it needs to evaluate an audience, personalise a message, or run a journey. Nothing is copied or stored on Sortment's side.
+* **Start with PostHog.** [Connect your project](../setup/posthog/) and choose what to copy into a BigQuery dataset that Sortment sets up and manages for your workspace.
+* **Bring your own warehouse.** [Connect an existing warehouse](../setup/data-warehouses/) so Sortment can query the tables you already maintain.
 
 ***
 
@@ -16,11 +17,11 @@ The data never moves. Sortment reads from your warehouse when it needs to evalua
 
 #### Data Warehouse
 
-Your [data warehouse](../setup/data-warehouses/) is the starting point. It is where your customer records, transaction history, behavioural data, and events all live. Sortment connects to it with read access and uses it as the source of truth for everything. Sortment supports **Snowflake, Google BigQuery, Amazon Redshift, Databricks**, and **PostgreSQL**.
+Your warehouse holds the customer records and events you use in Sortment. If you bring your own, see [supported warehouses](../setup/data-warehouses/). With managed PostHog data, Sortment creates your People and Events tables in BigQuery.
 
 #### Cloud Bucket Storage
 
-Alongside the warehouse, Sortment also connects to a [cloud bucket](../setup/cloud-bucket-storage/) (AWS S3, Google Cloud Storage, or Azure Blob Storage depending on your setup). The bucket is used to stage real-time event data before it gets loaded into the warehouse, and to store campaign-related assets.
+Managed data includes file storage. If you run your own warehouse, you can [connect a cloud bucket](../setup/cloud-bucket-storage/). The bucket is used to stage real-time event data before it gets loaded into the warehouse, and to store campaign-related assets.
 
 ***
 
@@ -42,7 +43,7 @@ Events capture what users do in your app, on your website, or through other inte
 
 The events table enables audience building based on user behaviour over time. Events in the warehouse are available after the next data sync. They are not real-time. For real-time journey triggers, Sortment has a separate mechanism covered below.
 
-> **What is a warehouse sync?** A warehouse sync is the process your data team has set up to move data from your app or product into the warehouse on a schedule. Think of it like a regular update. Your warehouse is refreshed every few minutes, hours, or once a day depending on how your team has configured it. Sortment reads from the warehouse after each of these updates, which means anything that happened between two syncs will only be visible to Sortment once the next sync completes. If you are unsure how frequently your warehouse syncs, your data engineering team will know.
+> **What is a warehouse sync?** For a warehouse your team runs, a warehouse sync is the process your data team has set up to move data from your app or product into the warehouse on a schedule. Think of it like a regular update. Your warehouse is refreshed every few minutes, hours, or once a day depending on how your team has configured it. Sortment reads from the warehouse after each of these updates, which means anything that happened between two syncs will only be visible to Sortment once the next sync completes. If you are unsure how frequently your warehouse syncs, your data engineering team will know. With managed PostHog data, [check the last refresh in Sortment](../setup/posthog/first-audience.md).
 
 ***
 

@@ -1,5 +1,9 @@
 # Overview
 
+{% hint style="info" %}
+If you [started with PostHog](../setup/posthog/), Sortment sets up People and Events together. Check your existing tables before creating any manually.
+{% endhint %}
+
 Let's work through an example of uber rides. You want to use Sortment to create Audiences to personalise your marketing campaigns based on your customers' activity on your website or app. Before you start creating these audiences, you need to define two essential datasets:
 
 * The set of people who make up your audiences — in other words, your customers
