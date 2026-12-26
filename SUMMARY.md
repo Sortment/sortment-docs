@@ -35,6 +35,7 @@
   * [Managing Audiences](engage/audiences/managing-audiences.md)
   * [Sync Schedule](engage/audiences/sync-schedule.md)
   * [Audience Insights](engage/audiences/audience-insights.md)
+  * [Understand audience membership history](engage/audiences/membership-history.md)
 * [Attributes](engage/attributes/README.md)
   * [Use Cases](engage/attributes/use-cases.md)
   * [Calculated Attributes](engage/attributes/calculated-attributes/README.md)
@@ -248,3 +249,4 @@
 
 * [Overview](onboarding/README.md)
 * [HubSpot → Data Warehouse](<onboarding/HubSpot Data Warehouse Reference.md>)
+
