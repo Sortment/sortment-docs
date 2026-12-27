@@ -10,6 +10,17 @@ Use a **publishable key** beginning with `srt_pk_`. Never put a secret key or a 
 
 Copy the API host from your workspace's SDK setup. Set the SDK's `apiHost` option to that value; a key from one environment should not be paired with another environment's host.
 
+## Find your workspace's install instructions
+
+Open your workspace's SDK setup. In the **Install** tab, select an enabled publishable **Key**, then choose **Android app**, **iOS app** or **Flutter app**.
+
+* **Install with an AI coding agent** provides a prompt containing the selected workspace key and host. Copy it into your coding agent while it is working in your app's code.
+* **Or install it yourself** provides the package command and initialization snippet for that platform.
+
+If no enabled publishable key is available, the install instructions ask you to create one. Ask someone with permission to manage the workspace's event sources to prepare the key. Do not substitute a secret key.
+
+Keep the workspace key and host together when copying instructions. Review the proposed code changes and complete the checks below after installation; copying a prompt does not install or verify the SDK.
+
 ## Check the API host when upgrading
 
 The versions listed below default to `https://chat.sortment.com`. Set `apiHost` explicitly when your workspace's SDK setup provides a different host. An explicit value overrides the default: upgrading the package does not change an old `apiHost` value in your app's code.
@@ -82,4 +93,5 @@ Push needs additional setup: the matching FCM or APNs configuration, notificatio
 | iOS cannot find the package product | The package URL is correct and **Sortment** is added to the app target. |
 | Events do not appear in the intended workspace | The publishable key and `apiHost` belong to that workspace, initialization ran, and any pending consent has been resolved. |
 | Events work but push does not | Check push credentials, permission, token registration and the platform-specific notification handlers separately. |
+
 
