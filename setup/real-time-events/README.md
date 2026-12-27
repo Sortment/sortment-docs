@@ -1,9 +1,13 @@
 # Real-time Events
 
-Real-time Events are customer actions, like a purchase or app interaction, that can be used to trigger an action to a user or update their profile data. These are ideally sent from an event collection app like Rudderstack, Segment etc to Sortment. This setup is independent on warehouse connection.
+Real-time Events are customer actions, like a purchase or app interaction, that can trigger an action or update profile data in Sortment. Send events from your application with a Sortment SDK, or forward them from an event collection app such as RudderStack or Segment. Event ingestion is separate from your warehouse connection.
 
-There are three steps to connect real-time events to Sortment:
+## From a mobile app
 
-* Setup event source on Sortment
-* Connect event source with your event source
-* Whitelist event payload
+Follow [Install the Android, iOS or Flutter SDK](mobile-sdks.md) to choose a published package and configure it for your workspace.
+
+## From a webhook or event collection app
+
+1. [Set up an event source](setting-up-event-source.md) in Sortment.
+2. Connect your event collection app using the generated POST URL and Authorization key.
+3. [Whitelist the event payload](whitelist-event-payload.md).
