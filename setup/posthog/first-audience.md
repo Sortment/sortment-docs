@@ -1,33 +1,45 @@
-# Check your PostHog sync and build an audience
+# Check PostHog data before building an audience
 
-Before you use an event to exclude people, check that both the signup and the follow-up action have arrived. If the second event is missing, everyone who signed up can look like they need help.
+Check that the events you need have arrived before using PostHog data to include or exclude people. If a follow-up event is missing, someone who completed it can still appear in an audience for people who have not.
 
-## Check for data in Sortment
+## Before you start
 
-1. During setup, select **See what's copying** if it's available. After onboarding, open **Settings → Data Connection → PostHog data**. Confirm the PostHog project name and region.
-2. Look at **Rows** and **Last refresh** for **People** and **Events**. **Not copied yet** means the table has no confirmed copy. **Not copied** can be expected for optional tables you left off.
-3. For a project with recent activity, check for rows and a recent refresh on both selected tables. Confirm that the available history covers your whole audience window. If you see **Older events** still in progress, avoid using incomplete periods.
-4. Check again after a new known event in PostHog. Look for a later refresh and verify that the event appears for the expected person. [Troubleshoot a stalled copy](sync-faq.md) if it doesn't arrive.
+[Connect PostHog and choose what to bring in](../posthog.md). For the example below, include both **Signed up** and **Project created** before starting the copy. Replace these fictional names with the exact event names in your project.
 
-<figure><img src="../../.gitbook/assets/posthog-status.png" alt="People and Events marked Not copied yet under Rows and Last refresh, with Sessions and Cohorts unselected"><figcaption><p>Example before the first copy. Checked boxes tell you what was selected. The two columns on the right tell you what arrived.</p></figcaption></figure>
+Selections are fixed once copying starts. If an event was left out, follow the [PostHog setup guide](../posthog.md#choose-what-to-bring-in) to choose again. Changing an audience filter does not fetch an event that was never copied.
 
-## Preview recent signups who haven't created a project
+## Check the copy
 
-Use the [two events selected during setup](choose-tables.md). Replace the example names with the exact names in your PostHog project.
+1. Open **Settings → Data Connection → PostHog data**. Confirm the project and region.
+2. Check **Rows** and **Last refresh** for **People** and **Events**. **Not copied yet** means there is no confirmed copy shown for that table. **Not copied** is expected for an optional table you did not select.
+3. Check that the available history covers the dates you will use in the audience. The [first copy and background history](../posthog.md#how-the-copy-works) arrive in stages.
+4. Compare a known person's recent activity with the events available in Sortment. Include an example of someone who completed the follow-up action, so you can check the exclusion.
 
-1. Open **Audiences** and start [creating an audience](../../engage/audiences/creating-audience.md). Use the visual builder's [event filters](../../engage/audiences/audience-filters.md).
-2. Include people who performed **Signed up** at least once in the last seven days.
-3. Add an **AND** condition for people who performed **Project created** zero times in the same seven days. Use the **not performed** condition if your builder lists actions by whether they happened. This rule counts people, even if they signed up twice.
-4. Select **Preview data** and compare the results with known examples in PostHog. Use the same date boundaries and time zone in both tools.
+A connected status or a selected checkbox does not confirm that every expected event is available. The row count describes the table; it is not an audience size. One person can generate many event rows.
 
-| Recent activity | Should this person appear? |
+## Preview signups who have not created a project
+
+This example finds people who signed up in the last seven days and did not create a project in those same seven days.
+
+1. Start [creating an audience](../../engage/audiences/creating-audience.md) in the visual builder.
+2. Add an [event filter](../../engage/audiences/audience-filters.md#events) for people who **performed** **Signed up** in the last seven days.
+3. Add an **AND** event filter for **Project created**, using the **not performed** operator and the same seven-day window.
+4. Select **Preview data** and compare known examples using the same time window and time zone.
+
+| Recent activity | Expected in this audience |
 | --- | --- |
-| Signed up yesterday and hasn't created a project | Yes |
+| Signed up yesterday and has not created a project | Yes |
 | Signed up yesterday and created a project today | No |
 | Signed up ten days ago and did nothing this week | No |
 
-Prefer to start with [Sortment AI](../../engage/audiences/create-audience-with-ai.md)? Try this prompt and check both filters in the builder.
+The second rule checks only the chosen seven-day window. It does not mean the person has never created a project.
 
-> Show me people who did “Signed up” at least once in the last seven days AND did “Project created” zero times in those same seven days. Use PostHog events. I only want to preview the audience.
+If the preview matches your intended definition, name the audience **New signups without a project · 7 days**. Review [audience scheduling](../../engage/audiences/sync-schedule.md) separately. Refreshing an audience recalculates membership from available data; it does not start a missing PostHog copy.
 
-If the preview matches, name the audience **New signups without a project · 7 days**. Review [audience scheduling](../../engage/audiences/sync-schedule.md) separately. Before sending anything, check email reachability, opt-outs, channel permissions and whether the data is current enough for the message.
+## If results look wrong
+
+* **Too many people appear:** Check that the follow-up event was selected, has arrived and uses the same date window as the signup event.
+* **An event is missing:** Check the exact event name and selected PostHog project, then inspect the latest copy status. Use the [PostHog troubleshooting table](../posthog.md#troubleshooting) for connection or copy errors.
+* **Counts differ:** Compare people with people, rather than comparing audience members with event occurrences. Check filters, time zone and refresh time.
+* **A person appears but cannot receive email:** Audience membership and email reachability are separate checks. Review the contact-property mapping and opt-outs before using the audience in a campaign.
+

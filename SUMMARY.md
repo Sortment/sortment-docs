@@ -170,11 +170,6 @@
 
 ## Setup
 
-* [Get started with PostHog](setup/posthog/README.md)
-  * [Choose PostHog tables and events](setup/posthog/choose-tables.md)
-  * [Check your sync and build an audience](setup/posthog/first-audience.md)
-  * [Managed BigQuery and sync FAQ](setup/posthog/sync-faq.md)
-
 * [Data Warehouses](setup/data-warehouses/README.md)
   * [Athena](setup/data-warehouses/athena/README.md)
     * [Athena IAM permissions](setup/data-warehouses/athena/athena-iam-permissions.md)
@@ -183,6 +178,8 @@
   * [Redshift](setup/data-warehouses/redshift.md)
   * [Databricks](setup/data-warehouses/databricks.md)
   * [PostgreSQL](setup/data-warehouses/postgresql.md)
+* [PostHog](setup/posthog.md)
+  * [Check data and build an audience](setup/posthog/first-audience.md)
 * [Cloud Bucket Storage](setup/cloud-bucket-storage/README.md)
   * [Amazon S3 for Athena](setup/cloud-bucket-storage/amazon-s3-for-athena.md)
   * [Amazon S3 for Snowflake](setup/cloud-bucket-storage/amazon-s3-for-snowflake.md)
@@ -252,3 +249,4 @@
 
 * [Overview](onboarding/README.md)
 * [HubSpot → Data Warehouse](<onboarding/HubSpot Data Warehouse Reference.md>)
+
