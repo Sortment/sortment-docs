@@ -12,7 +12,9 @@ Copy the API host from your workspace's SDK setup. Set the SDK's `apiHost` optio
 
 ## Find your workspace's install instructions
 
-Open your workspace's SDK setup. In the **Install** tab, select an enabled publishable **Key**, then choose **Android app**, **iOS app** or **Flutter app**.
+Open **Settings → Web and app SDK**, then select **Install guide**. Under **Where it goes**, choose **Android**, **iOS** or **Flutter**.
+
+The guide selects an enabled publishable key. If your workspace has more than one, use **Key** to choose the one for this app.
 
 * **Install with an AI coding agent** provides a prompt containing the selected workspace key and host. Copy it into your coding agent while it is working in your app's code.
 * **Or install it yourself** provides the package command and initialization snippet for that platform.
