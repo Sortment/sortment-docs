@@ -18,6 +18,12 @@ The invitation confirmation shows whether an email was sent or an invitation lin
 
 If the person already belongs to your organization, this flow can add their workspace access without requiring them to create another account.
 
+## Why is someone missing from the invitation suggestions?
+
+The suggestions exclude people who already have workspace membership and organization Admins who already have access through the organization. Check **Workspace Settings → Members** before trying to invite them again.
+
+An organization Admin can appear in the **Organization admins** section without a workspace invitation. If they also joined the workspace, **Joined · uses a seat** identifies the direct membership. See [Workspace and organization access](../settings/workspace-and-organization-access.md#does-an-organization-admin-use-a-workspace-seat) for how access and seat usage differ.
+
 ## Accept an invitation
 
 Open the invitation using the invited email address. If the welcome page appears, select **Join your team** and complete the available sign-in or account setup flow. Some email links open account setup directly.
@@ -35,6 +41,7 @@ If the email address was wrong, ask the workspace administrator to remove the un
 
 ## Troubleshoot access
 
+* **The workspace has no available seats:** ask an administrator to check the workspace plan and current membership. An existing member does not need another invitation.
 * **The link has expired:** ask the inviter to resend it, then use the newest link.
 * **The workspace is missing after sign-in:** check that you used the invited email address and ask an administrator to confirm your workspace access.
 * **You cannot invite or change a member:** check both organization and workspace roles. Some access is inherited from the organization and cannot be removed through a separate workspace invitation.

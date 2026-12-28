@@ -20,7 +20,7 @@ You need permission to view the relevant members page. Ask an administrator to p
 1. Confirm the workspace name in the top navigation.
 2. Open the workspace menu and use the settings icon beside the current workspace.
 3. Under **Workspace Settings**, select **Members**.
-4. Find the person and check **Workspace Role**.
+4. Find the person and check **Workspace Role**. When organization Admins are listed, **Organization admins** and **Workspace members** appear in separate sections.
 5. To review organization access, open the workspace menu, choose **Manage** followed by the organization name, then select **Members** in **Organization settings**.
 
 Keep the two levels separate when requesting a change. For example: “Keep Alex as an organization Member and grant access to the reporting workspace” identifies the scope more clearly than “Make Alex a member.”
@@ -32,6 +32,18 @@ Organization Admins can appear in a workspace's members list because of their or
 In that case, workspace member actions may be unavailable. There is no separate workspace invitation to revoke. An organization administrator must review the person's organization access.
 
 If a person has both organization access and a direct workspace membership, removing only the workspace membership does not necessarily remove all access.
+
+## Does an organization Admin use a workspace seat?
+
+An organization Admin has administrative access across the organization. They use a seat in a workspace only when they also have a direct membership in that workspace.
+
+On **Workspace Settings → Members**, an organization Admin with that membership has the label **Joined · uses a seat**. Their displayed role is **Admin**, even if their separate workspace membership has another role.
+
+If you can manage workspace members, their menu offers **Free up their seat**. This removes the direct workspace membership and frees its seat. The person keeps administrative access through the organization. To reduce that access, ask an organization administrator to review their organization role separately.
+
+An organization Admin without a direct workspace membership does not use a seat there. Their workspace member menu is unavailable because there is no workspace membership to remove.
+
+Workspace members use seats on that workspace's plan. Check the workspace's current plan when adding someone; available seats depend on its entitlement.
 
 ## Choose the correct access field when inviting someone
 
