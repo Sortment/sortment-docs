@@ -1,6 +1,6 @@
-# Why can't I create a Sortment account?
+# Troubleshoot signup and password recovery
 
-Check the message on the sign-up page. You may need an organization invitation, an allowed work email address, or time before another sign-up attempt.
+For signup problems, check the message on the sign-up page. You may need an organization invitation, an allowed work email address, or time before another sign-up attempt.
 
 If you already have an account, use **Sign in** with your existing account instead of creating another one.
 
@@ -21,6 +21,24 @@ Wait and try again later, or ask your organization administrator for an invitati
 ## Couldn't create your account after single sign-on
 
 Read the explanation under **Couldn't create your account**. Signing in with Google or another configured identity provider does not bypass an invitation requirement or a temporary sign-up limit. Follow the recovery step for the message shown.
+
+## My password-reset link no longer works
+
+Open password recovery from the Sortment sign-in page you normally use and request a new link for the email address on your account.
+
+Use the most recently requested link. A new reset link replaces earlier links for the same account, so an older email may no longer work even if it arrived recently.
+
+Self-service reset links expire after 24 hours and can be used once. After successfully changing your password, return to **Sign in**; the link cannot change the password again. Request a new link if the previous one has expired or has already been used.
+
+## My new password does not meet the requirements
+
+Follow the password requirements shown in the reset form and try again. A password rejected for not meeting those requirements does not use up the reset link. The link can still expire or be replaced by a newer request.
+
+## I requested a reset but cannot find the email
+
+Check that you entered the email address associated with your Sortment account, then check your spam or junk folder. A confirmation on the recovery page does not establish that an account exists for that address or that the email reached your inbox.
+
+If the email still does not arrive, [contact support](../getting-started/contact-us.md). Share the account email, the time of the request and any error message. Do not include your password or a password-reset link.
 
 ## Still unable to join?
 
