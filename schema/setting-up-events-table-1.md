@@ -75,3 +75,22 @@ Yes, if the destination workspace can read the relevant events from your warehou
 4. Build the audience using the event, campaign and time window you need. Check a known test user who qualifies and one who should be excluded before using the audience.
 
 If the table is missing from the picker, check the destination connection’s access. If the table appears but the audience is empty, check that the event and date range exist in the source and that the user identifiers match.
+
+### What should I check when the destination workspace uses a subset of users?
+
+Confirm that the event source and the destination primary table use the same user identifier. A table restricted to one brand or region may contain only some of the people in the original workspace. Check a known user in that subset and a user outside it before relying on the audience count.
+
+Keep the fields needed for your rule available in the permitted source: the user identifier, event time, event name and campaign identifier. A shared customer table alone does not supply the event history needed to evaluate engagement.
+
+### Can I use shared engagement to exclude contacts from a campaign?
+
+Build an audience in the destination workspace from the permitted event history, then select that audience under **Suppress** when choosing the campaign's audiences. Adding an event table makes the activity available for filtering; you still need to configure the campaign's exclusion.
+
+Before using an inactivity rule:
+
+* Decide which recorded events you mean. A send attempt and a delivery are different events; use the one that matches your rule.
+* Choose the time window and engagement signals, such as opens or clicks. Check that the source includes those events for that period.
+* Check that identifiers match the destination's primary table. Missing history or a broken match can look like no engagement.
+* Check known examples and the campaign audience estimate before sending. Choose the inactivity threshold for your own use case.
+
+See [Building a campaign](../engage/campaigns/building-a-campaign.md) for selecting send and suppression audiences.
