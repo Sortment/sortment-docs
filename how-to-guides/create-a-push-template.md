@@ -2,7 +2,7 @@
 
 Write and preview a reusable push notification before adding it to a campaign. Saving a template does not send a notification.
 
-This guide walks through a text-only notification that opens your app.
+This guide walks through a text-only notification and lets you choose whether a tap opens your app or a specific destination.
 
 ## Create the message
 
@@ -15,6 +15,20 @@ This guide walks through a text-only notification that opens your app.
 For example, use **Your next ride starts here** as the title and **Choose your destination and plan your next trip.** as the message.
 
 <figure><img src="../.gitbook/assets/push-template-basics.jpg" alt="Push template editor showing a title, required message, No image, Open the app, and an iOS preview"><figcaption><p>A synthetic example in the staging workspace. The image shows the message editor and its iOS preview.</p></figcaption></figure>
+
+## Choose where a tap goes (optional)
+
+Leave **Open the app** selected for a notification without a specific destination. To send the reader to a web page instead:
+
+1. Under **Tap Action**, choose **Open a link or screen in the app**.
+2. Enter the full address in **Link or deep link**, for example `https://example.com/docs-check`. Replace this example with your own destination.
+3. Save the template, then reopen it to check the saved address.
+
+If the field asks for a full web link or app deep link, correct the address before saving. A bare value such as `docs-destination-example` is not a valid destination. For an app deep link, use the route your app developer provides, such as `yourapp://offers`.
+
+<figure><img src="../.gitbook/assets/push-template-destination.jpg" alt="Push template with Open a link or screen in the app selected and a full HTTPS destination"><figcaption><p>A synthetic example in the staging workspace. The destination was saved and checked after reopening the template.</p></figcaption></figure>
+
+Saving the destination checks the template configuration. It does not confirm that the page exists or that your app opens the intended screen on a device.
 
 ## Preview and save
 
