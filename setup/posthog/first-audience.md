@@ -10,7 +10,7 @@ Selections are fixed once copying starts. If an event was left out, follow the [
 
 ## Check the copy
 
-1. Open **Settings → Data Connection → PostHog data**. Confirm the project and region.
+1. Open PostHog from **Settings → Data connection**. If you see **External sources**, choose **Manage** beside PostHog; otherwise use the **PostHog data** block. Confirm the project and region. If it is not connected yet, follow [Connect PostHog](../posthog.md#connect-posthog) first.
 2. Check **Rows** and **Last refresh** for **People** and **Events**. **Not copied yet** means there is no confirmed copy shown for that table. **Not copied** is expected for an optional table you did not select.
 3. Check that the available history covers the dates you will use in the audience. The [first copy and background history](../posthog.md#how-the-copy-works) arrive in stages.
 4. Compare a known person's recent activity with the events available in Sortment. Include an example of someone who completed the follow-up action, so you can check the exclusion.

@@ -43,7 +43,11 @@ You can connect PostHog during onboarding or later from Settings.
 
 **From Settings**
 
-Open **Settings → Data Connection**. The **PostHog data** block lets you connect, reconnect, change what is copied or disconnect.
+1. Open **Settings → Data connection**.
+2. If you see **External sources**, choose **Manage** beside PostHog. To connect it for the first time, choose **Connect a source**, then select **PostHog** under **Where does the data live?**
+3. Continue with the PostHog connection or copy controls shown in the window.
+
+If your settings page shows a **PostHog data** block directly, use that block instead. The same setup and copy checks below apply.
 
 ***
 
