@@ -43,7 +43,11 @@ You can connect PostHog during onboarding or later from Settings.
 
 **From Settings**
 
-Open **Settings → Data Connection**. The **PostHog data** block lets you connect, reconnect, change what is copied or disconnect.
+1. Open **Settings → Data connection**.
+2. If you see **External sources**, choose **Manage** beside PostHog. To connect it for the first time, choose **Connect a source**, then select **PostHog** under **Where does the data live?**
+3. Continue with the PostHog connection or copy controls shown in the window.
+
+If your settings page shows a **PostHog data** block directly, use that block instead. The same setup and copy checks below apply.
 
 ***
 
@@ -88,3 +92,6 @@ Your data is copied into a dataset that only PostHog's exports can write to, sep
 | "PostHog stopped sending because your PostHog organization reached its billing limit" | Raise the data export limit in PostHog's billing settings. The copy carries on by itself. |
 | "PostHog copy is behind" | One hourly send failed. PostHog tries again on its next run; the reason is shown next to the table. |
 | PostHog is not offered, or says the workspace uses its own warehouse | PostHog data is copied only into the data store Sortment runs for you. A workspace connected to its own warehouse can't use it. |
+
+[Check your PostHog data before building an audience](posthog/first-audience.md).
+
