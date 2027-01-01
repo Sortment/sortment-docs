@@ -223,6 +223,7 @@
 ## How to guides
 
 * [Email templates with Sortment AI](how-to-guides/email-templates-with-sortment-ai.md)
+* [Create a push template](how-to-guides/create-a-push-template.md)
 * [Bulk Unsubscribe](how-to-guides/bulk-unsubscribe.md)
 * [Invite team members](how-to-guides/invite-team-members.md)
 * [Switch workspaces](how-to-guides/switch-workspaces.md)
