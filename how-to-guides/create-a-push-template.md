@@ -2,7 +2,7 @@
 
 Write and preview a reusable push notification before adding it to a campaign. Saving a template does not send a notification.
 
-This guide walks through a text-only notification and lets you choose whether a tap opens your app or a specific destination.
+Start with a text-only notification, then optionally add a hosted image and choose where a tap goes.
 
 ## Create the message
 
@@ -15,6 +15,18 @@ This guide walks through a text-only notification and lets you choose whether a 
 For example, use **Your next ride starts here** as the title and **Choose your destination and plan your next trip.** as the message.
 
 <figure><img src="../.gitbook/assets/push-template-basics.jpg" alt="Push template editor showing a title, required message, No image, Open the app, and an iOS preview"><figcaption><p>A synthetic example in the staging workspace. The image shows the message editor and its iOS preview.</p></figcaption></figure>
+
+## Add an image from a link (optional)
+
+To use an image that is already hosted online:
+
+1. Under **Image**, choose **Link**.
+2. Paste the full HTTPS address of your image into **Image link**. The address must start with `https://`.
+3. Save the template, then reopen it to check the saved address.
+
+If you see **The image must be an https link**, correct the address. Saving a correctly formatted address does not confirm that the image exists or will display on every device.
+
+To remove the image, choose **No image** and save again.
 
 ## Choose where a tap goes (optional)
 
